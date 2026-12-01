@@ -459,10 +459,51 @@ function gNext(){if(gi<4){gi++;gRender()}else goTo(4)}
 $("#gc").addEventListener("click",e=>{const b=e.target.closest(".gc");if(b){b.classList.toggle("f");vib(20)}});
 $("#pts").innerHTML=Array.from({length:12},(_,i)=>{const z=6+Math.floor(Math.random()*8);return `<i class="pt" style="left:${(i*8.3+Math.random()*5)%96}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*7}s;animation-delay:-${Math.random()*10}s"></i>`}).join("");
 /* ---- Impostazioni e backup ---- */
-function settings(){sheet("Impostazioni",`<p>I tuoi ricordi restano solo su questo dispositivo: foto e lettere non vengono inviate a nessuno.</p>`,`<button class="btn main" onclick="exp()">Esporta backup</button><label class="btn alt main">Importa backup<input type="file" accept="application/json,.json" hidden onchange="imp(this)"></label><button class="btn ghost main" onclick="closeS()">Chiudi</button>`)}
+function settings(){sheet("Impostazioni",SH?`<p>La condivisione con Gabriele è attiva.</p>`:`<p>I tuoi ricordi restano solo su questo dispositivo: foto e lettere non vengono inviate a nessuno.</p>`,`<button class="btn main" onclick="shareSheet()">${SH?"Condivisione con Gabriele":"Condividi con Gabriele"}</button><button class="btn alt main" onclick="exp()">Esporta backup</button><label class="btn alt main">Importa backup<input type="file" accept="application/json,.json" hidden onchange="imp(this)"></label><button class="btn ghost main" onclick="closeS()">Chiudi</button>`)}
 async function exp(){try{const d=await claude.use("downloads");if(!d)return toast("Il salvataggio di file non è disponibile qui.");const j=JSON.stringify({v:1,photos:await all("photos"),letters:await all("letters"),seen:await getMeta("seen",[])});await d.save({filename:"backup-maria-francesca.json",data:new Blob([j],{type:"application/json"})})}catch(e){if(!e||e.code!=="declined")toast("Backup non riuscito.")}}
 async function imp(i){const f=i.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.photos)||!Array.isArray(d.letters))throw 0;await clr("photos");await clr("letters");for(const p of d.photos)await put("photos",p);for(const l of d.letters)await put("letters",l);await setMeta("seen",Array.isArray(d.seen)?d.seen:[]);closeS();await Promise.all([loadP(),loadL(),loadR()]);toast("Backup importato 🖤")}catch(e){toast("Questo file non sembra un backup valido.")}}
-async function init(){show(0);tick();setInterval(tick,1000);try{db=await openDB()}catch(e){warnS()}await Promise.all([loadP(),loadL(),loadR()])}
+/* ---- Condivisione opzionale con Gabriele (spenta finché lei non la attiva) ---- */
+const CFG={url:"https://tydmmbshapkznikgxfng.supabase.co",key:"sb_publishable_IP_1WulssChvi6RAM5E0Vg__-CU_Rhy"};
+let sb=null,SH=null,HS=null,syncing=0,again=0,force=0,sTm=0;
+const loadSb=()=>window.supabase?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+async function client(){await loadSb();if(!sb)sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
+const{data:{session}}=await sb.auth.getSession();if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error}return sb}
+function syncSoon(){if(!SH)return;clearTimeout(sTm);sTm=setTimeout(syncAll,800)}
+async function syncAll(){if(!SH)return;if(syncing){again=1;return}syncing=1;
+try{const c=await client(),pid=SH.pid;
+let q=await getMeta("hq",[]);
+while(q.length){const e=q[0],{error}=await c.from("help_events").insert({id:e.id,pairing_id:pid,session_id:e.s,kind:e.k,client_ts:e.t});if(error&&error.code!=="23505")throw error;q.shift();await setMeta("hq",q)}
+const ph=await all("photos"),rp=await c.from("photos").select("local_id,cap,date,path");if(rp.error)throw rp.error;
+const RP=new Map(rp.data.map(r=>[r.local_id,r])),sp=new Set();
+for(const p of ph){sp.add(p.id);const r=RP.get(p.id),path=pid+"/"+p.id+".jpg";
+if(!r||force){const b=await(await fetch(p.img)).blob(),u=await c.storage.from("photos").upload(path,b,{upsert:true,contentType:b.type||"image/jpeg"});if(u.error)throw u.error}
+if(!r||force||r.cap!==p.cap||r.date!==p.date){const w=await c.from("photos").upsert({pairing_id:pid,local_id:p.id,path,cap:p.cap||"",date:p.date},{onConflict:"pairing_id,local_id"});if(w.error)throw w.error}}
+for(const r of rp.data)if(!sp.has(r.local_id)){await c.storage.from("photos").remove([r.path]);const d=await c.from("photos").delete().eq("pairing_id",pid).eq("local_id",r.local_id);if(d.error)throw d.error}
+const le=await all("letters"),rl=await c.from("letters").select("local_id,title,body,date");if(rl.error)throw rl.error;
+const RL=new Map(rl.data.map(r=>[r.local_id,r])),sl=new Set();
+for(const l of le){sl.add(l.id);const r=RL.get(l.id);
+if(!r||force||r.title!==(l.title||"")||r.body!==(l.text||"")||r.date!==l.date){const w=await c.from("letters").upsert({pairing_id:pid,local_id:l.id,title:l.title||"",body:l.text||"",date:l.date},{onConflict:"pairing_id,local_id"});if(w.error)throw w.error}}
+for(const r of rl.data)if(!sl.has(r.local_id)){const d=await c.from("letters").delete().eq("pairing_id",pid).eq("local_id",r.local_id);if(d.error)throw d.error}
+force=0}catch(e){}
+finally{syncing=0;if(again){again=0;syncAll()}}}
+async function helpEv(n){if(n===0){HS=null;return}const k={7:"help_started",5:"feeling_better",6:"not_passing"}[n];if(!k||!SH)return;
+if(n===7||!HS)HS=crypto.randomUUID();
+try{const q=await getMeta("hq",[]);q.push({id:crypto.randomUUID(),s:HS,k,t:new Date().toISOString()});await setMeta("hq",q);syncAll()}catch(e){}}
+{const g0=goTo;window.goTo=function(n){g0(n);helpEv(n)};
+for(const n of["saveP","updP","delP","saveL","delL","imp"]){const f=window[n];window[n]=async function(...a){if(n==="imp")force=1;const r=await f.apply(this,a);syncSoon();return r}}
+addEventListener("online",syncSoon);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncSoon()});setInterval(syncSoon,60000)}
+function shareSheet(){
+if(SH)return sheet("Condivisione con Gabriele",`<p>La condivisione è <b>attiva</b>. Gabriele vede le tue foto, le tue lettere e quando usi i pulsanti dell’aiuto. Mai la tua posizione.</p><p class="note">Puoi spegnerla quando vuoi. Se scegli di cancellare, sparisce tutto ciò che era già stato condiviso. Le tue foto e lettere su questo telefono restano sempre.</p>`,`<button class="btn alt main" onclick="unshare(false)">Disattiva</button><button class="btn alt main" id="up">Disattiva e cancella i dati condivisi</button><button class="btn ghost main" onclick="closeS()">Chiudi</button>`),arm($("#up"),()=>unshare(true));
+sheet("Condividi con Gabriele",`<p>Se attivi, Gabriele potrà vedere:</p><p>📷 le foto che salvi, con commento e data<br>💌 le lettere che scrivi<br>🆘 quando usi i pulsanti «Ho bisogno di aiuto», «Sto meglio» e «Non passa», e riceverà una notifica</p><p class="note">Mai la tua posizione. Nessuna chat. Puoi disattivare quando vuoi.</p><input id="sc" placeholder="Codice che ti ha dato Gabriele" maxlength="12" autocapitalize="characters" autocomplete="off">`,`<button class="btn main" onclick="claim()">Attiva</button><button class="btn ghost main" onclick="closeS()">Annulla</button>`)}
+async function claim(){const code=$("#sc").value.trim();if(!code)return toast("Scrivi il codice.");
+try{const c=await client(),{data,error}=await c.rpc("claim_pairing",{p_code:code});if(error)throw error;
+if(!data||!data.ok)return toast(data&&data.err==="too_many"?"Troppi tentativi. Riprova più tardi.":"Codice non valido o scaduto.");
+SH={pid:data.pid};await setMeta("share",SH);force=1;closeS();toast("Condivisione attivata 🖤");syncAll()}catch(e){toast("Non riesco a collegarmi. Controlla la connessione.")}}
+async function unshare(purge){try{const c=await client();
+if(purge){const{data}=await c.storage.from("photos").list(SH.pid,{limit:1000});if(data&&data.length)await c.storage.from("photos").remove(data.map(f=>SH.pid+"/"+f.name))}
+const{error}=await c.rpc("unpair",{p_purge:!!purge});if(error)throw error;
+SH=null;await setMeta("share",null);await setMeta("hq",[]);closeS();toast(purge?"Condivisione spenta e dati cancellati.":"Condivisione spenta.")}catch(e){toast("Non riesco a disattivare ora. Riprova con la connessione attiva.")}}
+async function init(){show(0);tick();setInterval(tick,1000);try{db=await openDB()}catch(e){warnS()}await Promise.all([loadP(),loadL(),loadR()]);try{SH=await getMeta("share",null)}catch(e){}syncSoon()}
 /* ---- Animazioni (solo presentazione) ---- */
 const mfRM=matchMedia("(prefers-reduced-motion: reduce)");
 const mfOK=()=>!mfRM.matches&&!!document.body.animate;
