@@ -132,6 +132,13 @@ nav button i{margin-bottom:1px}
 #vw .top{position:absolute;top:0;left:0;right:0;z-index:2;padding-bottom:28px;background:linear-gradient(rgba(0,0,0,.65),transparent)}
 #vw .x{width:56px;height:56px;font-size:26px}
 #vc{position:absolute;left:0;right:0;bottom:0;padding-top:24px;background:linear-gradient(transparent,rgba(0,0,0,.84) 22%)}
+
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:8px 0;resize:vertical;min-height:120px}
+.sheet textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--soft)}
+#vw .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ve{min-height:52px;padding:0 22px;border-radius:26px;border:0;background:rgba(255,255,255,.18);color:#fff;font:700 16px Nunito,sans-serif}
+.xb{border:0;background:var(--soft);color:var(--ink);border-radius:12px;min-width:40px;min-height:36px;padding:0 10px;font:700 13px Nunito,sans-serif;cursor:pointer}
+.ses{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -161,7 +168,7 @@ nav button i{margin-bottom:1px}
 </div>
 
 <div id="vw" hidden>
-  <div class="top"><button class="x" id="vx" aria-label="Chiudi">✕</button></div>
+  <div class="top"><button class="ve" onclick="editPh()">Modifica</button><button class="x" id="vx" aria-label="Chiudi">✕</button></div>
   <div id="vi"></div>
   <button class="ar l" id="vp" aria-label="Precedente">‹</button><button class="ar r" id="vn" aria-label="Successiva">›</button>
   <div id="vc"></div>
@@ -247,7 +254,7 @@ async function loadLetters(){
  if(error)return;LT=data||[];
  $("#lt").innerHTML=LT.length?LT.map((l,i)=>`<button class="card lc" data-i="${i}"><h3>${E(l.title||"Senza titolo")}</h3><small>${fdate(l.date)}</small><p>${E(l.body)}</p></button>`).join(""):`<p class="empty">Nessuna lettera condivisa, per ora.</p>`}
 $("#lt").onclick=e=>{const b=e.target.closest(".lc");if(!b)return;const l=LT[+b.dataset.i];
- sheet(E(l.title||"Senza titolo"),`<small class="note">${fdate(l.date)}</small><div class="txt">${E(l.body)}</div>`,`<button class="btn ghost" onclick="closeS()">Chiudi</button>`)};
+ sheet(E(l.title||"Senza titolo"),`<small class="note">${fdate(l.date)}</small><div class="txt">${E(l.body)}</div>`,`<button class="btn" onclick="editLt('${l.id}')">Modifica</button><button class="btn ghost" onclick="closeS()">Chiudi</button>`)};
 
 /* ---------- aiuto ---------- */
 async function loadEvents(){
@@ -258,8 +265,8 @@ async function loadEvents(){
  const S=new Map();for(const e of EV){if(!S.has(e.session_id))S.set(e.session_id,[]);S.get(e.session_id).push(e)}
  const rows=[...S.values()].map(a=>a.slice().sort((x,y)=>x.created_at.localeCompare(y.created_at)));
  rows.sort((a,b)=>b[b.length-1].created_at.localeCompare(a[a.length-1].created_at));
- $("#ev").innerHTML=rows.length?rows.map(a=>{const last=a[a.length-1].kind,c=last==="not_passing"?["bad","Non passa"]:last==="feeling_better"?["ok","Sta meglio"]:["run","In corso"];
-  return`<div class="card"><div class="ses"><b>${fdt(a[0].created_at)}</b><span class="chip ${c[0]}">${c[1]}</span></div><ul class="tl">${a.map(e=>`<li class="${e.kind==="not_passing"?"nope":""}">${new Date(e.created_at).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})} · ${KIND[e.kind]||E(e.kind)}</li>`).join("")}</ul></div>`}).join(""):`<p class="empty">Nessun evento. Meglio così 🖤</p>`}
+ $("#ev").innerHTML=rows.length?`<button class="btn ghost" data-del="all">Cancella tutte le notifiche</button>`+rows.map(a=>{const last=a[a.length-1].kind,c=last==="not_passing"?["bad","Non passa"]:last==="feeling_better"?["ok","Sta meglio"]:["run","In corso"];
+  return`<div class="card"><div class="ses"><b>${fdt(a[0].created_at)}</b><span class="chip ${c[0]}">${c[1]}</span><button class="xb" data-del="ses:${a[0].session_id}" aria-label="Elimina">🗑</button></div><ul class="tl">${a.map(e=>`<li class="${e.kind==="not_passing"?"nope":""}">${new Date(e.created_at).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})} · ${KIND[e.kind]||E(e.kind)}</li>`).join("")}</ul></div>`}).join(""):`<p class="empty">Nessun evento. Meglio così 🖤</p>`}
 
 /* ---------- realtime ---------- */
 function subscribe(){if(chan)return;let t=0;const again=f=>()=>{clearTimeout(t);t=setTimeout(f,250)};
@@ -308,6 +315,29 @@ async function logout(){await sb.auth.signOut();closeS()}
 
 $("#lb").onclick=()=>login();
 $("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+
+function say(t){const e=$("#se");e?e.textContent=t:alert(t)}
+function editPh(){const p=PH[vi];if(!p)return;closeV();
+ sheet("Modifica foto",`<textarea id="ec" placeholder="Commento">${E(p.cap)}</textarea><label class="note">Data<input id="ed" type="date" value="${E(p.date)}"></label><p class="err" id="se"></p>`,
+ `<button class="btn" onclick="savePh('${p.id}')">Salva</button><button class="btn alt" data-del="ph:${p.id}">Elimina foto</button><button class="btn ghost" onclick="closeS()">Annulla</button>`)}
+async function savePh(id){const v={cap:$("#ec").value.trim()};if($("#ed").value)v.date=$("#ed").value;
+ const{error}=await sb.from("photos").update(v).eq("id",id);if(error)return say("Non riesco a salvare.");closeS();loadPhotos()}
+function editLt(id){const l=LT.find(x=>x.id===id);if(!l)return;
+ sheet("Modifica lettera",`<input id="et" placeholder="Titolo" value="${E(l.title)}"><textarea id="eb" style="min-height:200px">${E(l.body)}</textarea><label class="note">Data<input id="ed" type="date" value="${E(l.date)}"></label><p class="err" id="se"></p>`,
+ `<button class="btn" onclick="saveLt('${l.id}')">Salva</button><button class="btn alt" data-del="lt:${l.id}">Elimina lettera</button><button class="btn ghost" onclick="closeS()">Annulla</button>`)}
+async function saveLt(id){const v={title:$("#et").value.trim(),body:$("#eb").value};if($("#ed").value)v.date=$("#ed").value;
+ const{error}=await sb.from("letters").update(v).eq("id",id);if(error)return say("Non riesco a salvare.");closeS();loadLetters()}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b)return;
+ if(b.dataset.a!=="1"){b.dataset.a="1";const t=b.textContent;b.dataset.t=t;b.textContent="Tocca ancora per eliminare";setTimeout(()=>{b.dataset.a="";b.textContent=t},3000);return}
+ const[k,id]=b.dataset.del.split(":");b.disabled=true;
+ try{let r;
+  if(k==="ses")r=await sb.from("help_events").delete().eq("session_id",id).select("id");
+  else if(k==="all")r=await sb.from("help_events").delete().neq("id","00000000-0000-0000-0000-000000000000").select("id");
+  else if(k==="ph"){const p=PH.find(x=>x.id===id);r=await sb.from("photos").delete().eq("id",id).select("id");if(!r.error&&r.data&&r.data.length&&p)await sb.storage.from("photos").remove([p.path])}
+  else if(k==="lt")r=await sb.from("letters").delete().eq("id",id).select("id");
+  if(r.error)throw r.error;if(!(r.data&&r.data.length))throw 0;
+  if(k==="ph"||k==="lt")closeS();loadAll()}
+ catch(err){b.disabled=false;b.dataset.a="";b.textContent=b.dataset.t||"Elimina";say("Non riesco a eliminare. Hai eseguito lo script SQL dei permessi?")}});
 {const ord=["foto","lettere","aiuto"],g0=go;window.go=function(t){const f=tab;g0(t);if(f!==tab){const e=$("#t-"+tab);e.classList.remove("mf-r","mf-l");void e.offsetWidth;e.classList.add(ord.indexOf(tab)>ord.indexOf(f)?"mf-r":"mf-l")}}}
 start();
 </script>
