@@ -468,6 +468,8 @@ let sb=null,SH=null,HS=null,syncing=0,again=0,force=0,sTm=0;
 const loadSb=()=>window.supabase?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)});
 async function client(){await loadSb();if(!sb)sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
 const{data:{session}}=await sb.auth.getSession();if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error}return sb}
+/* miniatura 360 px per la galleria di Gabriele (leggera: ~20-40 KB) */
+const mkThumb=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,360/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("thumb")),"image/jpeg",.7)};i.onerror=()=>rej(new Error("img"));i.src=src});
 function syncSoon(){if(!SH)return;clearTimeout(sTm);sTm=setTimeout(syncAll,800)}
 async function syncAll(){if(!SH)return;if(syncing){again=1;return}syncing=1;
 try{const c=await client(),pid=SH.pid;
@@ -477,9 +479,9 @@ const hs=x=>{let h=5381;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;
 let sy=await getMeta("sy",null);if(!sy||sy.pid!==pid)sy={pid,p:{},l:{}};
 const ph=await all("photos"),sp=new Set();
 for(const p of ph){sp.add(String(p.id));const k=hs((p.cap||"")+"|"+p.date+"|"+(p.img||"").length);
-if(force||sy.p[p.id]!==k){const path=pid+"/"+p.id+".jpg",b=await(await fetch(p.img)).blob(),u=await c.storage.from("photos").upload(path,b,{upsert:true,contentType:b.type||"image/jpeg"});if(u.error)throw u.error;
+if(force||sy.p[p.id]!==k){const path=pid+"/"+p.id+".jpg",b=await(await fetch(p.img)).blob(),u=await c.storage.from("photos").upload(path,b,{upsert:true,contentType:b.type||"image/jpeg",cacheControl:"31536000"});if(u.error)throw u.error;const tb=await mkThumb(p.img),tu=await c.storage.from("photos").upload(pid+"/"+p.id+"_t.jpg",tb,{upsert:true,contentType:"image/jpeg",cacheControl:"31536000"});if(tu.error)throw tu.error;
 const w=await c.from("photos").upsert({pairing_id:pid,local_id:p.id,path,cap:p.cap||"",date:p.date},{onConflict:"pairing_id,local_id"});if(w.error)throw w.error;sy.p[p.id]=k;await setMeta("sy",sy)}}
-for(const id of Object.keys(sy.p))if(!sp.has(id)){await c.storage.from("photos").remove([pid+"/"+id+".jpg"]);const d=await c.from("photos").delete().eq("pairing_id",pid).eq("local_id",+id);if(d.error)throw d.error;delete sy.p[id];await setMeta("sy",sy)}
+for(const id of Object.keys(sy.p))if(!sp.has(id)){await c.storage.from("photos").remove([pid+"/"+id+".jpg",pid+"/"+id+"_t.jpg"]);const d=await c.from("photos").delete().eq("pairing_id",pid).eq("local_id",+id);if(d.error)throw d.error;delete sy.p[id];await setMeta("sy",sy)}
 const le=await all("letters"),sl=new Set();
 for(const l of le){sl.add(String(l.id));const k=hs((l.title||"")+"|"+(l.text||"")+"|"+l.date);
 if(force||sy.l[l.id]!==k){const w=await c.from("letters").upsert({pairing_id:pid,local_id:l.id,title:l.title||"",body:l.text||"",date:l.date},{onConflict:"pairing_id,local_id"});if(w.error)throw w.error;sy.l[l.id]=k;await setMeta("sy",sy)}}
