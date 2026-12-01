@@ -484,6 +484,26 @@ const le=await all("letters"),sl=new Set();
 for(const l of le){sl.add(String(l.id));const k=hs((l.title||"")+"|"+(l.text||"")+"|"+l.date);
 if(force||sy.l[l.id]!==k){const w=await c.from("letters").upsert({pairing_id:pid,local_id:l.id,title:l.title||"",body:l.text||"",date:l.date},{onConflict:"pairing_id,local_id"});if(w.error)throw w.error;sy.l[l.id]=k;await setMeta("sy",sy)}}
 for(const id of Object.keys(sy.l))if(!sl.has(id)){const d=await c.from("letters").delete().eq("pairing_id",pid).eq("local_id",+id);if(d.error)throw d.error;delete sy.l[id];await setMeta("sy",sy)}
+/* ---- PULL: eliminazioni e modifiche fatte da Gabriele su ciò che è già condiviso ---- */
+{const rp=await c.from("photos").select("local_id,cap,date").eq("pairing_id",pid);if(rp.error)throw rp.error;
+const rl=await c.from("letters").select("local_id,title,body,date").eq("pairing_id",pid);if(rl.error)throw rl.error;
+const rpm=new Map(rp.data.map(r=>[String(r.local_id),r])),rlm=new Map(rl.data.map(r=>[String(r.local_id),r]));
+const lp=await all("photos"),ll=await all("letters");
+const gP=lp.filter(p=>sy.p[p.id]!==undefined&&!rpm.has(String(p.id))),gL=ll.filter(l=>sy.l[l.id]!==undefined&&!rlm.has(String(l.id)));
+const tot=Object.keys(sy.p).length+Object.keys(sy.l).length,nG=gP.length+gL.length;
+let chP=0,chL=0,dl=0;
+if(!(nG>2&&nG*2>tot)){ /* salvaguardia: se sparisse troppo in un colpo, non cancello niente */
+ for(const p of gP){await del("photos",p.id);delete sy.p[p.id];chP=1;dl++}
+ for(const l of gL){await del("letters",l.id);delete sy.l[l.id];chL=1;dl++}}
+for(const p of await all("photos")){const r=rpm.get(String(p.id));if(!r||sy.p[p.id]===undefined)continue;
+ const kl=hs((p.cap||"")+"|"+p.date+"|"+(p.img||"").length),kr=hs((r.cap||"")+"|"+r.date+"|"+(p.img||"").length);
+ if(kl===sy.p[p.id]&&kr!==kl){await put("photos",{...p,cap:r.cap||"",date:r.date});sy.p[p.id]=kr;chP=1}}
+for(const l of await all("letters")){const r=rlm.get(String(l.id));if(!r||sy.l[l.id]===undefined)continue;
+ const kl=hs((l.title||"")+"|"+(l.text||"")+"|"+l.date),kr=hs((r.title||"")+"|"+(r.body||"")+"|"+r.date);
+ if(kl===sy.l[l.id]&&kr!==kl){await put("letters",{...l,title:r.title||"",text:r.body||"",date:r.date});sy.l[l.id]=kr;chL=1}}
+await setMeta("sy",sy);
+if(chP)loadP();if(chL)loadL();
+if(dl)toast("Gabriele ha eliminato qualcosa di condiviso 🖤")}
 force=0}catch(e){}
 finally{syncing=0;if(again){again=0;syncAll()}}}
 async function helpEv(n){if(n===0){HS=null;return}const k={7:"help_started",5:"feeling_better",6:"not_passing"}[n];if(!k||!SH)return;
@@ -493,8 +513,8 @@ try{const q=await getMeta("hq",[]);q.push({id:crypto.randomUUID(),s:HS,k,t:new D
 for(const n of["saveP","updP","delP","saveL","delL","imp"]){const f=window[n];window[n]=async function(...a){if(n==="imp")force=1;const r=await f.apply(this,a);syncSoon();return r}}
 addEventListener("online",syncSoon);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncSoon()});setInterval(syncSoon,60000)}
 function shareSheet(){
-if(SH)return sheet("Condivisione con Gabriele",`<p>La condivisione è <b>attiva</b>. Gabriele vede le tue foto, le tue lettere e quando usi i pulsanti dell’aiuto. Mai la tua posizione.</p><p class="note">Puoi spegnerla quando vuoi. Se scegli di cancellare, sparisce tutto ciò che era già stato condiviso. Le tue foto e lettere su questo telefono restano sempre.</p>`,`<button class="btn alt main" onclick="unshare(false)">Disattiva</button><button class="btn alt main" id="up">Disattiva e cancella i dati condivisi</button><button class="btn ghost main" onclick="closeS()">Chiudi</button>`),arm($("#up"),()=>unshare(true));
-sheet("Condividi con Gabriele",`<p>Se attivi, Gabriele potrà vedere:</p><p>📷 le foto che salvi, con commento e data<br>💌 le lettere che scrivi<br>🆘 quando usi i pulsanti «Ho bisogno di aiuto», «Sto meglio» e «Non passa», e riceverà una notifica</p><p class="note">Mai la tua posizione. Nessuna chat. Puoi disattivare quando vuoi.</p><input id="sc" placeholder="Codice che ti ha dato Gabriele" maxlength="12" autocapitalize="characters" autocomplete="off">`,`<button class="btn main" onclick="claim()">Attiva</button><button class="btn ghost main" onclick="closeS()">Annulla</button>`)}
+if(SH)return sheet("Condivisione con Gabriele",`<p>La condivisione è <b>attiva</b>. Gabriele vede le tue foto, le tue lettere e quando usi i pulsanti dell’aiuto. Mai la tua posizione.</p><p class="note">Se Gabriele elimina o modifica una foto o una lettera condivisa, la modifica vale anche sul tuo telefono. Puoi spegnere la condivisione quando vuoi. Se scegli di cancellare, sparisce tutto ciò che era già stato condiviso. Se disattivi, le tue foto e lettere restano sul telefono.</p>`,`<button class="btn alt main" onclick="unshare(false)">Disattiva</button><button class="btn alt main" id="up">Disattiva e cancella i dati condivisi</button><button class="btn ghost main" onclick="closeS()">Chiudi</button>`),arm($("#up"),()=>unshare(true));
+sheet("Condividi con Gabriele",`<p>Se attivi, Gabriele potrà vedere:</p><p>📷 le foto che salvi, con commento e data<br>💌 le lettere che scrivi<br>🆘 quando usi i pulsanti «Ho bisogno di aiuto», «Sto meglio» e «Non passa», e riceverà una notifica<br>✏️ se Gabriele elimina o modifica una foto o una lettera condivisa, la modifica vale anche sul tuo telefono</p><p class="note">Mai la tua posizione. Nessuna chat. Puoi disattivare quando vuoi.</p><input id="sc" placeholder="Codice che ti ha dato Gabriele" maxlength="12" autocapitalize="characters" autocomplete="off">`,`<button class="btn main" onclick="claim()">Attiva</button><button class="btn ghost main" onclick="closeS()">Annulla</button>`)}
 async function claim(){const code=$("#sc").value.trim();if(!code)return toast("Scrivi il codice.");
 try{const c=await client(),{data,error}=await c.rpc("claim_pairing",{p_code:code});if(error)throw error;
 if(!data||!data.ok)return toast(data&&data.err==="too_many"?"Troppi tentativi. Riprova più tardi.":"Codice non valido o scaduto.");
