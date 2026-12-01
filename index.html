@@ -473,17 +473,17 @@ async function syncAll(){if(!SH)return;if(syncing){again=1;return}syncing=1;
 try{const c=await client(),pid=SH.pid;
 let q=await getMeta("hq",[]);
 while(q.length){const e=q[0],{error}=await c.from("help_events").insert({id:e.id,pairing_id:pid,session_id:e.s,kind:e.k,client_ts:e.t});if(error&&error.code!=="23505")throw error;q.shift();await setMeta("hq",q)}
-const ph=await all("photos"),rp=await c.from("photos").select("local_id,cap,date,path");if(rp.error)throw rp.error;
-const RP=new Map(rp.data.map(r=>[r.local_id,r])),sp=new Set();
-for(const p of ph){sp.add(p.id);const r=RP.get(p.id),path=pid+"/"+p.id+".jpg";
-if(!r||force){const b=await(await fetch(p.img)).blob(),u=await c.storage.from("photos").upload(path,b,{upsert:true,contentType:b.type||"image/jpeg"});if(u.error)throw u.error}
-if(!r||force||r.cap!==p.cap||r.date!==p.date){const w=await c.from("photos").upsert({pairing_id:pid,local_id:p.id,path,cap:p.cap||"",date:p.date},{onConflict:"pairing_id,local_id"});if(w.error)throw w.error}}
-for(const r of rp.data)if(!sp.has(r.local_id)){await c.storage.from("photos").remove([r.path]);const d=await c.from("photos").delete().eq("pairing_id",pid).eq("local_id",r.local_id);if(d.error)throw d.error}
-const le=await all("letters"),rl=await c.from("letters").select("local_id,title,body,date");if(rl.error)throw rl.error;
-const RL=new Map(rl.data.map(r=>[r.local_id,r])),sl=new Set();
-for(const l of le){sl.add(l.id);const r=RL.get(l.id);
-if(!r||force||r.title!==(l.title||"")||r.body!==(l.text||"")||r.date!==l.date){const w=await c.from("letters").upsert({pairing_id:pid,local_id:l.id,title:l.title||"",body:l.text||"",date:l.date},{onConflict:"pairing_id,local_id"});if(w.error)throw w.error}}
-for(const r of rl.data)if(!sl.has(r.local_id)){const d=await c.from("letters").delete().eq("pairing_id",pid).eq("local_id",r.local_id);if(d.error)throw d.error}
+const hs=x=>{let h=5381;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)};
+let sy=await getMeta("sy",null);if(!sy||sy.pid!==pid)sy={pid,p:{},l:{}};
+const ph=await all("photos"),sp=new Set();
+for(const p of ph){sp.add(String(p.id));const k=hs((p.cap||"")+"|"+p.date+"|"+(p.img||"").length);
+if(force||sy.p[p.id]!==k){const path=pid+"/"+p.id+".jpg",b=await(await fetch(p.img)).blob(),u=await c.storage.from("photos").upload(path,b,{upsert:true,contentType:b.type||"image/jpeg"});if(u.error)throw u.error;
+const w=await c.from("photos").upsert({pairing_id:pid,local_id:p.id,path,cap:p.cap||"",date:p.date},{onConflict:"pairing_id,local_id"});if(w.error)throw w.error;sy.p[p.id]=k;await setMeta("sy",sy)}}
+for(const id of Object.keys(sy.p))if(!sp.has(id)){await c.storage.from("photos").remove([pid+"/"+id+".jpg"]);const d=await c.from("photos").delete().eq("pairing_id",pid).eq("local_id",+id);if(d.error)throw d.error;delete sy.p[id];await setMeta("sy",sy)}
+const le=await all("letters"),sl=new Set();
+for(const l of le){sl.add(String(l.id));const k=hs((l.title||"")+"|"+(l.text||"")+"|"+l.date);
+if(force||sy.l[l.id]!==k){const w=await c.from("letters").upsert({pairing_id:pid,local_id:l.id,title:l.title||"",body:l.text||"",date:l.date},{onConflict:"pairing_id,local_id"});if(w.error)throw w.error;sy.l[l.id]=k;await setMeta("sy",sy)}}
+for(const id of Object.keys(sy.l))if(!sl.has(id)){const d=await c.from("letters").delete().eq("pairing_id",pid).eq("local_id",+id);if(d.error)throw d.error;delete sy.l[id];await setMeta("sy",sy)}
 force=0}catch(e){}
 finally{syncing=0;if(again){again=0;syncAll()}}}
 async function helpEv(n){if(n===0){HS=null;return}const k={7:"help_started",5:"feeling_better",6:"not_passing"}[n];if(!k||!SH)return;
