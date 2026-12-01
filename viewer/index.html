@@ -226,35 +226,21 @@ if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("messag
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sb&&!$("#app").hidden)loadAll()});
 
 /* ---------- foto ---------- */
-const tp=p=>p.replace(/\.jpg$/,"_t.jpg");
-try{urlC=JSON.parse(localStorage.getItem("urlC")||"{}")}catch(e){urlC={}}
-const saveU=()=>{try{localStorage.setItem("urlC",JSON.stringify(urlC))}catch(e){}};
-const miss=new Set();let phHtml="";
-/* Link firmati validi 7 giorni e salvati sul telefono: l'indirizzo resta uguale, quindi il browser riusa le foto già scaricate */
 async function sign(paths){
- const now=Date.now(),need=paths.filter(p=>!miss.has(p)&&(!urlC[p]||urlC[p].e<now+86400000));
- if(!need.length)return;
- const{data}=await sb.storage.from("photos").createSignedUrls(need,604800);
- for(const r of data||[]){if(r.signedUrl)urlC[r.path]={u:r.signedUrl,e:now+604800000};else if(r.path)miss.add(r.path)}
- saveU()}
+ const now=Date.now(),need=paths.filter(p=>!urlC[p]||urlC[p].e<now+60000);
+ if(need.length){const{data}=await sb.storage.from("photos").createSignedUrls(need,3600);
+  for(const r of data||[])if(r.signedUrl)urlC[r.path]={u:r.signedUrl,e:now+3600000}}}
 async function loadPhotos(){
  const{data,error}=await sb.from("photos").select("id,path,cap,date").order("date",{ascending:false}).order("local_id",{ascending:false});
- if(error)return;PH=data||[];
- await sign(PH.map(p=>tp(p.path)));
- const nt=PH.filter(p=>!urlC[tp(p.path)]).map(p=>p.path); /* foto senza miniatura: uso l'originale */
- if(nt.length)await sign(nt);
- const th=p=>urlC[tp(p.path)]||urlC[p.path];
- const html=PH.length?PH.map((p,i)=>`<button class="ph" data-i="${i}">${th(p)?`<img loading="lazy" decoding="async" src="${E(th(p).u)}" alt="${E(p.cap)}">`:""}<span>${E(p.cap||fdate(p.date))}</span></button>`).join(""):`<p class="empty">Nessuna foto condivisa, per ora.</p>`;
+ if(error)return;PH=data||[];await sign(PH.map(p=>p.path));
  $("#pg").style.display=PH.length?"grid":"block";
- if(html!==phHtml){phHtml=html;$("#pg").innerHTML=html} /* se non è cambiato nulla non ridisegno la griglia */
+ $("#pg").innerHTML=PH.length?PH.map((p,i)=>`<button class="ph" data-i="${i}">${urlC[p.path]?`<img loading="lazy" src="${E(urlC[p.path].u)}" alt="${E(p.cap)}">`:""}<span>${E(p.cap||fdate(p.date))}</span></button>`).join(""):`<p class="empty">Nessuna foto condivisa, per ora.</p>`;
  if(!$("#vw").hidden)showV(Math.min(vi,PH.length-1));
 }
 $("#pg").onclick=e=>{const b=e.target.closest(".ph");if(b)openV(+b.dataset.i)};
 function openV(i){$("#vw").hidden=false;document.body.style.overflow="hidden";showV(i)}
-function showV(i){if(!PH.length)return closeV();vi=(i+PH.length)%PH.length;const p=PH[vi],cur=vi,q=urlC[p.path],t=urlC[tp(p.path)];
- $("#vi").innerHTML=(q||t)?`<img src="${E((q||t).u)}" alt="${E(p.cap)}">`:"";
- /* mostro subito la miniatura, poi carico l'originale */
- if(!q)sign([p.path]).then(()=>{if(vi===cur&&urlC[p.path])$("#vi").innerHTML=`<img src="${E(urlC[p.path].u)}" alt="${E(p.cap)}">`});
+function showV(i){if(!PH.length)return closeV();vi=(i+PH.length)%PH.length;const p=PH[vi],u=urlC[p.path];
+ $("#vi").innerHTML=u?`<img src="${E(u.u)}" alt="${E(p.cap)}">`:"";
  $("#vc").innerHTML=`${p.cap?E(p.cap):""}<small>${fdate(p.date)} · ${vi+1}/${PH.length}</small>`}
 function closeV(){$("#vw").hidden=true;document.body.style.overflow=""}
 $("#vx").onclick=closeV;$("#vp").onclick=()=>showV(vi-1);$("#vn").onclick=()=>showV(vi+1);
@@ -347,7 +333,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-del]
  try{let r;
   if(k==="ses")r=await sb.from("help_events").delete().eq("session_id",id).select("id");
   else if(k==="all")r=await sb.from("help_events").delete().neq("id","00000000-0000-0000-0000-000000000000").select("id");
-  else if(k==="ph"){const p=PH.find(x=>x.id===id);r=await sb.from("photos").delete().eq("id",id).select("id");if(!r.error&&r.data&&r.data.length&&p)await sb.storage.from("photos").remove([p.path,tp(p.path)])}
+  else if(k==="ph"){const p=PH.find(x=>x.id===id);r=await sb.from("photos").delete().eq("id",id).select("id");if(!r.error&&r.data&&r.data.length&&p)await sb.storage.from("photos").remove([p.path])}
   else if(k==="lt")r=await sb.from("letters").delete().eq("id",id).select("id");
   if(r.error)throw r.error;if(!(r.data&&r.data.length))throw 0;
   if(k==="ph"||k==="lt")closeS();loadAll()}
