@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Per te">
+<meta name="theme-color" content="#fbf1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1116" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAX20lEQVR42u1deZCV1ZU/5y7v+97aGw3KLpsKKksIgmiswqgzqSxTUWMq1sTEZDRJmZlkTEzMVEWjqcpSLlgxRqUmyiBOYtTR0kSjYgwaEZGt6W6BbqAb6IVuenndb/uWe8/88VpERVne3n1/9f6AgoZ3z/3dc3/n3HvOxccu+goYGBwLzJjAwJDDwJDDwJDDoAgQiGisYGA8h4Ehh4Ehh4Ehh4ERpAbGcxgYchgYchgYchgYQWpgYDyHgSGHgSGHQcE0BxjNYWA8h8HJRyvGBgbGcxgYchgYQWpgPIeBEaQGxnMYGHIYGEFqYDyHgRGkBgbGcxicuOYoQyAiImR9GtEx/wIQABDRR/yFMhoIACDgRw8EAAiIqAwHUkaCFBkDANJa+0p7HilNmpgU8IEvSKA9Hzki51xKJjgwBE1UNsZFxOxX0r7yPY+UIvXRA2GInDEpmeBHLGA8x1GcQNSe56XSQCDsQLCuOjKxPjJ5QmTi+JrZU5gQQASAAASI2lcDLfsHWtpTPf2Jjh4nPqxdj0khghYgkiqlZZEzIPLTjvZ8FpBWVbRm0vjQ+Nqa2dNqZk9lgr9/IP5Ay4FEZ0/i4KFEZ2+mf9BLpgFB2BaTEohKzhJ88tNfL6EpSZOfzmjPD46rqV9w5rRLLwjV10QmjZdVUQB+nJ/XntM3ONzRM7Crre2lDYO72rRSMmSj4KSL66URkSH5yktlGOfVZ06ffumymjOnRyeNt+qqgcnj/bzy4sOJjp5U70D7S2/0btuVPjzApBBBG1kp6V4aciBnpLQ7nBK2rDtnzqTlC6esWBKcMD4756B98hVoyq6wY/w8ESAiMpAcUAAgeW7P1uY9T79yaEuzMzgsgjYPSCINhWYIAiJTruenM1Z1dMKiuTP/ZcX4hXNRBgAIyAdPEensFz72QACBIQoOTGTjg/ShngOvvNXxj619jbv9jBeIhrLmGv3kQIYA6A4nuRWYc8Wlky5eXHfuLAAB5JHrAb0r4k5QCRERERAgZyBtABhuP3hg3Zv7nn8t2dUrbAsFL5xZkTPylZ9xwqfXn/HPF025ZGl02mQAAC9DSgMCIp7MQLKkBwxIQAng9+1o7fj727uffEk5biAaBiDSVFxyXHpdMeWFn3HIV9MuXz77i5fWzpsNQOBmSOus8sjlH8/u0GhZANxPJtr+8tr2Bx9XGVdGQiMcyq/kRPQSKW4H5t/wpemfuUiEIwCKHOeIss5hJDRikIANgP1NLS1PvdT+13+g4MK2iilEikUORETwEunq2VPPu/6q05YtAiDKpAAxV1N+yLCgNUoJPDC0d3/Dg493vrGNScEtmS8Xgpwpx9OeP/GCBefd8KXYjKmgXPI8YCy/FWKkNRChHQLA7g1bGh7602DLfhkJFi2Ax6cKTw7kTHvKT6VnX3nZ/O9ew2SAnFQeVtjxtpusF+l+c+vmOx9Odh0ORMO5LztkzB1Ohk8f94kffP20pQuz3uIkto9T94gh7bnbf7O25YkXRSjIJC+CCuFXz1xY0P+ACe4l0lZVePnP/33WVf+EWpHnImeFLcNERETyFSgvOn3q1BVLhvd3xds6uBXIZc0hZ14qPXHZ/At/+f3qOTPISYHKw4Z4AkNB8lzG8PQLPzFu3szujQ1uPCmCVqElSGHJgYJn+uL1586+6Fc31cydTU4aC+owjm1WR0ZCUy+/KL67rb95rwgHT40fyLnTPzT54sXLf/UDYUtyMsh50SqNkSEQke9Fpk+dfNGi/nf2xPd1yEgQCskPfvWsRZD1ivn+IOfuUGL65cuX3vodu76WMinkvPgJWWSMlAKtJ69Y5icSPZvfEeHQSGx54mMRwhkYmvOlyxb/+HpQHiiFnEOxRzLC9UBt9eSLF2cOD/Q37xVBO/tHhfjwq2cuKpDPcIeSs794yeKffIsLJM8tgTXfp4YJGZx+4Se9eLxnS7MI2SfuP5AzZ2BozlWXLrzpG0g+EhXN+R2b677H7cDkFRe4g4O923eLkF0g/8G/PHMRAuTxAwBMCKc/PvnChUtu/S65GdSqhNY8QhAgIqVOv2iJF4/3btslgzYRHX8snLvxxJwrPr3wpm+Qm8GPSmcVl+ugFGl1+kVLBnfuGdjVJsMh0jq/84hZcuRZgXLmxofr55+59PYbmWCoFbDyuBiAiECk9enLFh5u2DW8v0vYx9GnjDMvkRq/6Oylt91IykOgcjmnRETSBHTa0vn9ja3D7Z0iaOU9vmV5d3p+2hl33pwLf3VTIBZG5ZcLM47YVCsAWnrrt0MTxmn3Y78eY9r1QxPGLb312wCEWpXXlUrGUPmBWPjCX9007rw5ftrJu3tm+ZQwjJHWyPmSW74pY1FynPJixrs2Jc+16uoW//BaL50ZSdUfU4QieOnM4h9ea9XVkeeW6VgcR8aiS275JnJOWgPL54Sy/C5LP+Mu+t414amTKJMsoQI9blBKTnr8kvnzvvYFL5k55oJDxrxkZt7XvjB+yXxy0mU9lkwyPHXSou9d42fc/IbWLG8ilDMvkZy0fMH0z16SzQFAGQMRyPPmXXdF9awpKp1B9n47MKbSmepZU+ZddwV5Xpnfz0fOyclM/+wlk5Yv8BJJxhnkSZCyfPkM7XjBuppF3/8q+V4FVDsggvKB8/k3XEma8P1H+whEmubfcCVwDsov/+oNRCDfW/T9rwbrarTj5ct/5IkcDH3Xm3vt5636ceC7FVELk11w9UsWTFy+wEukkLMjWQ0vkZq4fEH9kgXl7wLfY4fvWvXj5l77ed/1kOWLHPnQocr1wxPrp112AfkOsgq60U5A+tzrr5SxMGkCZICMNMlY+NzrrwTSAFQpI0HGyHemXXZBeGK9ykZh5SBIkaHKODM/dzELhcFXFVRCh4yR40SmT51+2XJ3OIkckaM7nJx+2fLI9KnkVBTREcFXLBSe+bmLVcbJi/NgOX8lVGm3es7UWVdeTp6TL4dWRJsCkJqy4nwRtEBr0FoErSkrzgdSUHFDYUieM+vKy6vnTFXpPEQuOUcrDFXGmXj+fGbZoFTFVd5mjyqqz5oxbt5M5XjK8cbNm1l91gzyvYraH4+obMUse+L587POI+doJbdtiZSW0dCUS5YAqUotyVYahTzjM5/SSmulz/jMp1BIULoSh4JZR3jJEhkNkdKl1BzImMq4dfNmRWdMLdMc4ol5Y9DeuIVn2VURuyoybuFZoL3K2x+P5Ew9Nzpjat28WSrj5uj8cptOBOV5defMAuSgCSoUiOT5dn199exp1bOn2fX15PkV3JlCEyCvO2eW8rwcZVNuFW9EPCBrzpwGQFDR5fpEADBu/pyjflux40EAoJozp/GAzPGcNocWDIjkKbsmVnf2DNB+ZT/NgQBAtWdNH0l+VPRQEEH7dWfPsGtiXiKNIzWYp+Y5TnVSEZnynfDE8SIaIV9VNDmQMfDcunNmAwB4LjJW0ewgX4loJDxxfH/zHiElwSmKa5bLatNah08bh0JWsOA4amthUjApKigr+jGyA4UMnzZOa52LFxS5kIOUjk6ZMFI2DpXfI4hGAcVHRgKA0SkTslWZpYlWEFFGQmBQlpCRUI57/akLUiTiQlTNmPyuoDMoK30NVTMmcyEwB3eYQ2efbIZUazMXZbq16CMZ0lJsKyO7m0HZCo/ckPOpLDf9CMt1b8l5anL6eSJyh5NmGsoT7nAyx64kORzZI5LvD7V1ms2lPDeUobZO8v2RRkmn9MlVkI6K9NcohT6qWLzY2woBE3xwz34Abbrrl5ncQAA9uGc/EzwXp37q5CAiJkTiwCGVTKFgoyi9WOl7CqFgKplKHDjEhMhFduR2GYRzJ57wEilg3ExKGYFxL5Fy4gmWW11FDoKUiEnuDg73bt0JKMh4jnJxHAQoerfudAeHmeR4vDYThRGkAIBIpNM9fSZgKbdQJd3TR6Qht052OeY5gFtWz9vN2s2YbFi5iFHOtJvpebuZW1aO3jy3GdVaWIGBXe1DLe0gAuacpfReQ2sQgaGW9oFd7cIKQG4zkvNyZ6hct3vjDkBmdpay2FOQdW/coVwXWKmLmoBA2NahjTvIc4BzIz1KTA3OyXMObdwhbCt7F7aURU1AJGxraO/B/c+/jtIiZchROmooQmntf/71ob0HhW2dbDvNghRSEwAK0fbcevIcMLK0hOCMPKftufUoRF7WaD7mUmthBxIHuvsbW1BaRpaWSoqitPobWxIHuoWdqxTNHzkAAFD7as8TL2d/baaqJDEsAOx54mXtq3xNQX56gpHWMhLq2dTUvf4ttGxSxnkUWW1otOzu9W/1bGqSkbw1rM1PZ8IRCL77sRfIdYGbc7hiUoOAM3Ld3Y+9gILjyMOr5dRqkrQWQSveemDPEy+itMnc8yie2iCU9p4nXoy3HhDBfGo+lt9vKSPB1j/8Nbn/IFpGmRZLh1pWcv/B1j/8VUaC+V2TeY08iZAx33GbVz0FiEaZFkmHIjavesp3XGR53s1Zfl/oIK1lJNj9ZkP70+vQCpJSZvYKqUMVWsH2p9d1v9kgI8GjClXypDny/A4DImiyouGmB5/s39qEdthELgWMUOxw/9ampgeftKJh0JTLXeICdjD+kKtD5Kzx/j968TiMPDZukO8IRQgvHm+8/4/IC/XIXEHIQVpz2xpq79p+12oUwnCjENxAIbbftXqovYsX7LHZQh2FkFKBWLh7ww4jPgooNTbsCMTChbOtKFRVARFpCsRCTQ8+GZ02sXbhvHJ+ZKPCmPGu1AjEQiOxa4G2lbw/DHZEmSIAImOCN97/eKqzGwPmqlg+shqBQKqzu/H+x5ngI/FEvnVogQXp0eLDCiQ7ezf+aKUbT6BlgeHHKUNrtCw3ntj4o5XJzl5uFXyxsSKQXYSsTF98yx0PeUNJ4sJUUJ4SM4i48IaSW+54KNMXF6FiJKCLcTeHlBbh4OGGlu13PoJCEqIJbk9awCGikNvvfORwQ4sIB4uTPWIFesz4w5lTqzbW81Zz032PYcAiMPw4GWYAYsBquu+xnreardpY3jOhH/URxTv/UDoQC7U98yoCzL3xK+Q65fCAb6Uwo/m+x9qeedWqiZLSRTNZUa98ktJWTWzfM682G/9xkszY98yrVk2syGcRotjjVSrLDwCYe+NXwHOBTAeHYzMDkKEMHMWMYicSRQlGrZRVE933zKsAdPa3rgYi1ATM8OP9sQkiIHvnvrX7nvm7VRMtSYpZlGTVkiarNtb23GvJrr5P3v4dQADPA2bKGkbyGSAlEmz66f29m5ut2tjIszpFR8EypMctlVPaqor0bdu1+WcP+Mk0yIA53M/KMpABP5ne/LMH+rbtsqoioHSp5oiV1hAyEuzZ2Lj5tgf8ZBpte4zn10lrtG0/md582wM9GxtlJFjaBcNKvlCsmuhA877Nt/0u1dmLgbHrP0hlz016N9/2u4HmfdmotbRfqfTbvPaVjIUHdrZt+sm9Tu8A2mPxfJ+UQjvo9A5s+sm9AzvbZCys/dIboUgZ0uPfPI2GnHjyzZtXDu3eh3Z4TPEjewo/tHvfmzevdOJJGQ0VLQf68R9+7dxlpdI772/lQFwIP5nuWr85WBuLzplBvosIo/0KO5EmtMNd6zZsv3O1n0xnO66Uw4xgOWwrR8sxbgXIVw33rOl4YT1aIdIwmlOoRKQBrVDHC+sb7llDvirCKfxJgX917rKyshdjjEnZ/dpWfzhRv3QBAJGq7AfkPjIwEQKltfOBP7b8z3MiHGKMlVtHRlGGywkQZTTc/uz6VHffeTf9q4iGKZMZTVcMSSm0bX842XDXqt5NTTIaJqIy7NVZFoL0gx8AIpKxSM/GHVtuf8jtHxpN9S/ZehO3f2jL7Q/1bNwhY5ERWpTfROC6q/6zTI0IwDj3Umm7NnbWv10x/oJFlElVekNLUhrtUM8bW3auejLTPyRDQa1U2W6Z5WtrBCClZMh2BxMNd67ue7sB7RBpXakSlYi0RjvU93ZDw52r3cGEDNlUxswAAH7tvGVlblMmBSJ2rttErlP3ifNAK6i4W0JEgIiBYOvq/3vngSd5QDIpyv+soAK8dDYjxIPW3j+9vPexZwkZcF5BpzCkNXBOyPY+9uzeP73Mg1alPJwoKmYJIspouOXR5/sb9yy45RvvhjDlTm5SOhuYbPvFf/dt2x2oihBRpXg+VibJuBNJoYLWVk20v6Fl6+0Pprt60bbLPMueDVnTXb1bb3+wv6HFqomC1pDDMwZjN0N6XH0KAOSrQCwS371/080rh1vay/kUJntiMtzSvunmlfHd+wOxCPkKKuo4gF8774KKk/3ckn7aObShIXxabfiMaeS5WGa3DLPJjN43tjTctcZPpkXIqsQ8jajEy72kNLcDKuNu++Xv5303PfHS5eSks7W5ZRGyEqAd6nzpH02/+V9uWdwOlOqeX86e45wLKu5LAyIQMMGYED1vNqh0pm7xPAAAXeo5IALOUQZaHn669dE/i6DNBCNdqeU5AioWpAkRhW21PbUuebB73n9cI8NB8j0s0UVl0hqF9JLppnvX9r7VJCOh7JesXAuLyj7uJAIAqyrS80YDEM3/r+tRSvJKwA/SGqUkwqaVj/Zs2GHXVelKk58VmQQ7LrSvrNqqvi27tv70t+5gAq1iX1QmrdGy3cHE1p/+tm/LLqu2qhwu+eVh9/7bl39Y8YMgAgDkzE9lrNqq+bdcF501vWiNhEZC1ta27b/4vdMfF6F3W79X/h2UUVFHNHIRlUQk5PTFG+9ek+7qQbsY9/pJabSD6a6exrvXOH1xEQnRkUfCKx+jqsiMfCUiwXTPwNs/Xjncuh/tEBXSvZOv0A4Nt+5/+8cr0z0DIhIkf1Tdi66Y9PmJF9IJO+AnM9vueGi4ZR8GwwXSH6Q1BsPDLfu23fGQn8wIO1DC0rQCffjXzlkOowxETAqdcQ+t32LVxqKzppPn5TeFmt1Nuv/2VtNda7TjldvF4PzlOUZj+wPSxCypfdV071q7LlZ93tmUTqLIjz4lX2EwPNjwTtO9a7ltMUuSGp1daEZpYTsCaWJCcNtqvHvtcGsbBvNzC5WUxmB4uLWt8e613LaYEKRptNbWjOauB6Q1E8JLprfdsWq4tQ3tXN8Xy17OGG5t23bHKi+ZZkKM7srv0SZIP6hPtRZ2QKUy23++KnPocC6F/NkS+Myhw9t/vkqlMtkXGEe39UZ/v5TsEa43lGq651F/OAn8VJY7aQ1c+MPJpnse9YZSIwetox1iLPTjIkUiEozvbN/x60cWZhsJKXUSAydCIYDxHb9+JL6zXcbC5I+JPmZjo9MSAiktY+HB5r3N96xRrk94wi9eEREy5frN96wZbN4rY2FSeow8UDaG2nCR0iIS6ly3ac/qZ1FaJ1h+SEQorT2rn+1ct0lEQmOqt4wYW038fGXXVXe88EbVnKkTViw7bgldtkDt0CsbOl54w66rJl+NKXONuQZ+2VekWtf8JXWgE6X8uC79mlDK1IHO1jV/KdxrSEaQltmCCEg/kWpeuXbxr79HnOExLxcSEWcI0LxyrZ9I8aBNesw10x2LrT9Jax6yE21drQ8/g0ISHMN5EBAK2frwM4m2Lh4ao20Ox2hfWFJahOwDf359cNtODIQ+MPekNQZCg9t2Hvjz6+9d3hmD5BjdOb6PS54i8IBseeRZlUwA5+9FtkTAuUomWh55lgckIIxZE43hjtKauG0l9nUcfG49ivciWyJCYR18bn1iXwe3rbH8rpQYyy8WkNYyGjnw3Ovjl80PTp4AvgcAKAPp/R0HnntdRiNjUIQazfEeUDA/ke54cQMwQZpIEzDR8eIGP5FGMdaNM9bHT5pEyO7ZsCPd0YVSopTpjq6eDTtEyKYx/1Dh2BWkRzo7MMmdvnj3K5uAC+Ci+5VNTl+cSV5BvRKMIC3MtgJAmmTIPryxUaeSOpU8vLFRhmzSZF4HEuYJLQBgAZHq7kvs6wSAVHefjAQrt/o5r+QwAABEUmqwaS8A0MhVD/MyoSHHu8kN5DzV0QsAeHRCbIyTw2wqMCJLRbqrFwCYFFkpamA8R5YcwAMy1dEDADwgjecwgvRDwkPKrBcxNjGe4xibi7HB+4I4YwIDQw6DU4hWzP5qYDyHgSGHgSGHgSGHgRGkBsZzGBhyGBhyGBhyGBhBamBgPIeBIYeBIYeBIYdBCfD/sqnAo1beN3YAAAAASUVORK5CYII=">
+<title>Per Maria Francesca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fbf1ec;--card:#fffaf7;--ink:#4a1f2c;--mut:#8a6670;--ac:#a63d5a;--soft:#f0cdd3;--line:#ecd5d5;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1116;--card:#2a1a21;--ink:#f6e5e8;--mut:#c9a3ac;--ac:#e58aa2;--soft:#4a2b36;--line:#3d2630;--on:#2a1019;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1116;--card:#2a1a21;--ink:#f6e5e8;--mut:#c9a3ac;--ac:#e58aa2;--soft:#4a2b36;--line:#3d2630;--on:#2a1019;color-scheme:dark}
+body.calm{--bg:#eaf1ef;--card:#f5f9f7;--ink:#2f4a47;--mut:#5f7f7b;--ac:#5f918a;--soft:#cfe0dc;--line:#d5e3e0;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body.calm{--bg:#101a1b;--card:#182426;--ink:#d8e8e5;--mut:#97b5b0;--ac:#8fbab3;--soft:#223633;--line:#243a38;--on:#0f1d1c}}
+:root[data-theme="dark"] body.calm{--bg:#101a1b;--card:#182426;--ink:#d8e8e5;--mut:#97b5b0;--ac:#8fbab3;--soft:#223633;--line:#243a38;--on:#0f1d1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;transition:background .8s,color .8s}
+body{min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;margin:0}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 4px}
+header h1{font-size:30px;color:var(--ac)}
+.ico{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;color:var(--ink)}
+main{padding:8px 18px 24px;max-width:560px;margin:0 auto}
+.tab{animation:fi .5s ease}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:34px;margin:10px 0 4px}.sub{color:var(--mut);margin:0 0 16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 20px;border:0;border-radius:18px;background:var(--ac);color:var(--on);font:700 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn.alt{background:var(--soft);color:var(--ink)}.btn.ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}.btn.del{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn+.btn,.row{margin-top:10px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row .btn{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 6px 20px -14px var(--ac)}
+.empty{text-align:center;color:var(--mut);padding:36px 12px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ph{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:1;background:var(--soft);cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;inset:auto 0 0;padding:20px 10px 8px;color:#fff;font-size:13px;text-align:left;background:linear-gradient(transparent,rgba(40,10,20,.7));overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lc{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.lc h3{font-size:24px;color:var(--ac)}.lc small{color:var(--mut)}.lc p{margin:6px 0 0;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(40,10,20,.55);display:flex;align-items:flex-end;justify-content:center;animation:fi .3s}
+.ov[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+.sheet h3{font-size:28px;color:var(--ac);margin-bottom:10px}
+.sheet input,.sheet textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.sheet textarea{resize:vertical}.lb{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.pv,.big{width:100%;border-radius:18px;margin:10px 0;max-height:55vh;object-fit:contain;background:var(--soft)}
+.txt{white-space:pre-wrap;margin:10px 0 16px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-top:10px}
+.cd b{display:block;font:600 32px "Cormorant Garamond",serif;color:var(--ac)}.cd span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.hap{text-align:center}.hap h3{font-size:30px;color:var(--ac)}
+.tog{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.tog b{display:block;font:600 34px "Cormorant Garamond",serif;color:var(--ac)}
+#why{min-height:60px;font-size:20px;margin:16px 0 10px}
+.big{display:none}
+.bigbtn{width:100%;min-height:76px;border:0;border-radius:26px;font:italic 600 30px "Cormorant Garamond",serif;color:var(--on);background:linear-gradient(135deg,var(--ac),#c9627f);box-shadow:0 14px 30px -14px var(--ac);cursor:pointer;transition:transform .2s}
+.bigbtn:active{transform:scale(.97)}
+.rs{font:italic 600 27px/1.35 "Cormorant Garamond",Georgia,serif;text-align:center;padding:26px 14px;min-height:150px;display:flex;align-items:center;justify-content:center}
+.rs.pop{animation:pop .9s ease both}@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
+.cnt{text-align:center;color:var(--mut);margin-top:6px}.note{text-align:center;color:var(--ac);min-height:26px;margin-top:6px}
+.hearts{text-align:center;font-size:30px;animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-6px)}}
+.orbw{display:flex;flex-direction:column;align-items:center;margin:14px 0}
+.orbz{width:min(66vw,270px);height:min(66vw,270px);display:flex;align-items:center;justify-content:center}
+.orb{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--card),var(--soft) 55%,var(--ac) 140%);transform:scale(.6);opacity:.7;transition:transform 4s ease-in-out,opacity 4s ease-in-out}
+.orbt{margin-top:10px;font:italic 600 32px "Cormorant Garamond",serif;color:var(--ac);text-align:center;min-height:44px}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.sel button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Nunito,sans-serif}.sel button.on{background:var(--soft);border-color:var(--ac)}
+.tiny{font-size:14px;color:var(--mut);text-align:center;margin:18px 6px}
+.wa{background:#2f8f6b;color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;background:none;color:var(--mut);font:600 12px Nunito,sans-serif;padding:6px 0;min-height:56px;border-radius:14px;transition:color .3s,background .3s}
+nav button i{display:block;font-style:normal;font-size:22px}nav button.on{color:var(--ac);background:var(--soft)}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .4s;z-index:60;max-width:90%;text-align:center}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.tab,.rs.pop,.ov{animation:opa .6s ease both!important}.orb{transform:none!important;transition-property:opacity!important}.btn:active,.bigbtn:active{transform:none}}
+@keyframes opa{from{opacity:0}to{opacity:1}}
+
+.sheet{max-height:88dvh;overflow:hidden;padding:0;display:flex;flex-direction:column}
+.sh-h{flex:none;padding:20px 18px 6px}.sheet .sh-h h3{margin:0}
+.sh-b{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:6px 18px 12px}
+.sh-b,.sh-b *,.sh-h h3,.lc h3,.lc small,.lc p{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.sh-f{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.sh-f .btn{margin:0;min-height:48px;width:100%;min-width:0;font-size:16px;text-align:center}.sh-f .main{grid-column:1/-1}
+.btn.del{color:#d0483a;border-color:#d0483a}
+.sheet textarea{resize:none;min-height:140px;width:100%}
+.pv{display:block;width:100%;max-height:38dvh;object-fit:contain;margin:6px 0}.pv[hidden]{display:none}
+.lc p{-webkit-line-clamp:3;line-clamp:3}
+.ph span{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;text-overflow:clip}
+#wb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:12px;right:12px;z-index:70;background:var(--card);border:1px solid var(--ac);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:15px;box-shadow:0 8px 24px -12px var(--ac)}#wb[hidden]{display:none}
+body.calm{height:calc(100dvh - env(safe-area-inset-top,0px));overflow:hidden;padding-bottom:0}
+body.calm main{padding-bottom:0}
+.rz{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 150px);overflow:hidden}
+.rv{height:100%;display:flex;flex-direction:column;gap:12px;text-align:center}.rv[hidden]{display:none}
+.rm{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.rf{flex:none;padding-bottom:4px}
+.rt{font:italic 600 clamp(28px,8vw,38px)/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin:0}
+.rt.pop{animation:pop 1.2s ease both}
+.rb{display:flex;align-items:center;justify-content:center;width:100%;min-height:72px;border:0;border-radius:26px;background:var(--ac);color:var(--on);font:700 22px Nunito,sans-serif;text-decoration:none;text-align:center;padding:12px 18px;cursor:pointer}
+.rb.alt{background:var(--soft);color:var(--ink);min-height:60px;font-size:19px}.rb.wa{background:#2f8f6b;color:#fff}
+.rv .orbz{width:min(48vw,26dvh,200px);height:min(48vw,26dvh,200px)}
+.dots{display:flex;gap:10px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--soft);transition:background .6s}.dots i.on{background:var(--ac)}
+@media(prefers-reduced-motion:reduce){.rt.pop{animation:opa .8s ease both!important}}
+
+/* viewer foto */
+#vw{position:fixed;inset:0;height:100dvh;z-index:80;background:#080406;opacity:0;transition:opacity .35s ease;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+#vw.on{opacity:1}#vw[hidden]{display:none}
+#vst{position:absolute;inset:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);touch-action:none;overflow:hidden}
+#vi{width:100%;height:100%;object-fit:contain;transform-origin:center;will-change:transform;pointer-events:none}
+.vf{animation:vfi .4s ease}@keyframes vfi{from{opacity:0}to{opacity:1}}
+#vt{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 28px;background:linear-gradient(rgba(0,0,0,.65),transparent);color:#fff;transition:opacity .3s}
+#vc{font-weight:700}
+.vx{width:56px;height:56px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px}
+.ve{min-height:52px;padding:0 20px;border-radius:26px;border:0;background:rgba(255,255,255,.18);color:#fff;font:700 16px Nunito,sans-serif}
+#vpn{position:absolute;left:0;right:0;bottom:0;max-height:30dvh;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:22px 18px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.84) 22%);color:#fff;transition:opacity .3s}
+#vtx{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;margin-top:4px}
+#vw.hc #vt,#vw.hc #vpn,#vw.zm #vpn{opacity:0;pointer-events:none}
+/* motivi */
+body.fx{height:calc(100dvh - env(safe-area-inset-top,0px));overflow:hidden;padding-bottom:0}body.fx main{padding-bottom:0}
+.mz{position:relative;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 150px);display:flex;flex-direction:column;gap:10px}
+.mz h2{margin:0;font-size:30px;line-height:1.2;flex:none}.mz .cnt{margin:0;flex:none}
+.mz .note{flex:none;height:40px;margin:0;overflow:hidden;font-size:14px;line-height:1.3;min-height:0}
+#why{flex:1;min-height:0;margin:0;padding:16px 14px;display:flex;overflow-y:auto;overscroll-behavior:contain;font-size:calc(clamp(22px,6.4vw,30px)*var(--f,1))}
+#why span{margin:auto;overflow-wrap:anywhere}
+.mz .bigbtn{flex:none}
+#hh{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hx{position:absolute;bottom:90px;font-style:normal;animation:hu 1.8s ease-out forwards}
+@keyframes hu{from{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}to{opacity:0;transform:translateY(-220px) scale(1.2)}}
+/* respira */
+.rz{position:relative}
+.rv{position:absolute;inset:0;height:auto;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease,visibility 0s linear .6s}
+.rv.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
+.rv:not(.on) *{animation-play-state:paused}
+.rm{position:relative;z-index:1;gap:12px}
+.rf{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1}
+.rb.alt{min-height:64px}.rb.sm{width:auto;min-width:56%;min-height:52px;font-size:16px}
+.rt.s{font-size:clamp(22px,6.4vw,30px)}
+.pulse{width:min(40vw,18dvh,150px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--card),var(--soft) 55%,var(--ac) 140%);animation:pls 6s ease-in-out infinite}
+@keyframes pls{50%{transform:scale(1.18);opacity:.75}}
+.glow{width:min(34vw,16dvh,120px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;background:radial-gradient(circle,var(--soft),transparent 70%);animation:gl 5s ease-in-out infinite alternate}
+@keyframes gl{from{transform:scale(.7);opacity:.6}to{transform:scale(1.25);opacity:1}}
+.fig{position:relative;flex:none;width:min(58vw,30dvh,240px);height:min(58vw,30dvh,240px)}
+.ring{position:absolute;inset:0;width:100%;height:100%}.rtk{fill:none;stroke:var(--soft);stroke-width:2}
+.rgp{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:295.3;stroke-dashoffset:295.3}
+.bq{position:absolute;left:20%;top:20%;width:60%;height:60%;border-radius:22%;background:radial-gradient(circle at 35% 30%,var(--card),var(--soft) 60%,var(--ac) 160%);transform:scale(.6);opacity:.55}
+.bn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:italic 600 clamp(48px,14dvh,72px) "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.tn{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity 4s ease-in-out}#tl{background:#fff}#td{background:#06101a}
+.pts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pt{position:absolute;bottom:-10px;border-radius:50%;background:var(--ac);opacity:0;animation:ptf linear infinite}
+@keyframes ptf{0%{transform:translateY(0);opacity:0}20%{opacity:.5}100%{transform:translateY(-480px);opacity:0}}
+#gn{font:italic 600 clamp(64px,16dvh,110px)/1 "Cormorant Garamond",Georgia,serif;color:var(--ac)}#gn.pop{animation:pop 1s ease both}
+#gc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.gc{width:46px;height:46px;border-radius:50%;border:2px solid var(--ac);background:transparent;transition:background .5s,transform .5s}.gc.f{background:var(--ac);transform:scale(1.12)}
+.dgrp{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.dbtn{width:58%;min-height:52px;font-size:16px;transition:width .9s cubic-bezier(.2,.8,.2,1),min-height .9s cubic-bezier(.2,.8,.2,1),font-size .9s ease}
+.dbtn.big{width:100%;min-height:80px;font-size:24px}
+@media(prefers-reduced-motion:reduce){.rv{transform:none!important}#bq,.bq{transform:none!important}.ring,.pt,.pts{display:none}.dbtn{transition:none;width:100%;min-height:80px;font-size:24px}.gc.f{transform:none}.hx{animation-duration:.01s}.vf{animation:none}}
+.how{display:grid;gap:8px;width:100%;text-align:left}
+.how div{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 12px}
+.how b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--ac);display:flex;align-items:center;justify-content:center;font:700 18px Nunito,sans-serif}
+.how span{font-size:16px;line-height:1.3}.cnt.hw{font-size:14px;margin:0}
+.bn{font:800 clamp(52px,15dvh,80px) Nunito,system-ui,sans-serif;background:linear-gradient(160deg,var(--ink),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 14px var(--soft))}
+.bn.tk{animation:nin .7s cubic-bezier(.2,.8,.2,1)}@keyframes nin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+#gn{font:800 clamp(64px,16dvh,110px)/1 Nunito,system-ui,sans-serif;background:linear-gradient(160deg,var(--ink),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 16px var(--soft))}
+/* ==== animazioni e micro-interazioni (blocco finale) ==== */
+body{isolation:isolate}
+main{overflow-x:clip}
+/* sfondo decorativo */
+#mfbg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transition:opacity 1.2s}
+#mfbg i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(circle closest-side,var(--soft),transparent);opacity:.55}
+#mfbg i:nth-child(1){top:-42vmax;right:-45vmax}
+#mfbg i:nth-child(2){bottom:-40vmax;left:-50vmax}
+#mfbg i:nth-child(3){top:28%;left:35%;width:55vmax;height:55vmax;opacity:.28}
+body.calm #mfbg{opacity:.45}
+.mf-off #mfbg i{animation-play-state:paused!important}
+/* indicatore della barra in basso */
+#ni{position:absolute;left:6px;top:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));width:calc((100% - 12px)/5);border-radius:14px;background:var(--soft);pointer-events:none;transform:translateX(calc(var(--i,0)*100%))}
+nav button{position:relative;z-index:1}
+nav button.on{background:transparent}
+/* strati temporanei: particelle, ripple, copie in uscita */
+#mfx{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none}
+#mfx i{position:absolute;font-style:normal;line-height:1;will-change:transform,opacity}
+#mfx .mf-pet{border-radius:80% 0 80% 0;background:var(--ac)}
+#mfx .mf-pet.s{background:var(--soft);box-shadow:0 0 0 1px var(--ac)}
+.mf-rip{position:fixed;z-index:90;overflow:hidden;pointer-events:none}
+.mf-rip i{position:absolute;aspect-ratio:1;border-radius:50%;background:currentColor;opacity:0}
+.mf-gone,.mf-gone *{pointer-events:none!important;animation:none!important;transition:none!important}
+.dg{display:inline-block;font-style:normal}
+/* visualizzatore */
+#vsl{width:100%;height:100%;pointer-events:none}
+.mf-vg{position:absolute;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px);pointer-events:none}
+.mf-vg img{width:100%;height:100%;object-fit:contain;transform-origin:center}
+.mf-hero{position:fixed;z-index:85;pointer-events:none;transform-origin:center;object-fit:cover}
+/* carta dei motivi */
+#why,.mf-card{background:var(--card);border-radius:26px;box-shadow:0 0 0 1px var(--line),0 12px 26px -18px var(--ac)}
+.mf-card{position:absolute;z-index:1;margin:0;min-height:0;padding:16px 14px;overflow:hidden;pointer-events:none}
+.mf-card span{margin:auto;overflow-wrap:anywhere}
+/* bagliori e messa a fuoco */
+.bq{box-shadow:0 0 24px 6px var(--soft);box-shadow:0 0 24px 6px color-mix(in srgb,var(--ac) 38%,transparent)}
+.pulse{box-shadow:0 0 36px 6px var(--soft);box-shadow:0 0 36px 6px color-mix(in srgb,var(--ac) 28%,transparent)}
+.pulse~*{position:relative}
+.sheet input:focus,.sheet textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--soft)}
+
+@keyframes mfFade{from{opacity:0}}
+@keyframes mfDown{from{opacity:0;transform:translateY(-16px)}}
+@keyframes mfNav{from{opacity:0;transform:translateY(100%)}}
+@keyframes mfRise{from{opacity:0;transform:translateY(16px)}}
+@keyframes mfR{from{opacity:0;transform:translateX(44px)}}
+@keyframes mfL{from{opacity:0;transform:translateX(-44px)}}
+@keyframes mfTile{from{opacity:0;transform:translateY(22px) scale(.88)}}
+@keyframes mfLetter{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes mfSheet{from{transform:translateY(100%)}}
+@keyframes mfZoom{from{opacity:0;transform:scale(.92)}}
+@keyframes mfDrift{to{transform:translate(7vmax,5vmax) scale(1.12)}}
+@keyframes mfIco{40%{transform:translateY(-4px) scale(1.28)}}
+@keyframes mfFlip{from{opacity:.3;transform:perspective(900px) rotateY(-90deg)}to{opacity:1;transform:perspective(900px) rotateY(0)}}
+@keyframes mfBeat{0%,40%,100%{transform:scale(1)}8%{transform:scale(1.04)}16%{transform:scale(1)}24%{transform:scale(1.028)}}
+@keyframes mfWb{from{opacity:0;transform:translateY(-130%)}}
+@keyframes mfRing{from{opacity:.45;transform:scale(1)}to{opacity:0;transform:scale(1.65)}}
+
+@media(prefers-reduced-motion:no-preference){
+/* entrata e cambio scheda */
+header{animation:mfDown .5s cubic-bezier(.2,.8,.2,1) backwards}
+nav{animation:mfNav .5s cubic-bezier(.2,.8,.2,1) .08s backwards}
+#mfbg i{animation:mfDrift 22s ease-in-out infinite alternate}
+#mfbg i:nth-child(2){animation-duration:28s;animation-delay:-9s;animation-direction:alternate-reverse}
+#mfbg i:nth-child(3){animation-duration:34s;animation-delay:-15s}
+body.calm #mfbg i{animation-duration:48s}
+.tab.mf-r{animation:mfR .38s cubic-bezier(.2,.8,.2,1) backwards}
+.tab.mf-l{animation:mfL .38s cubic-bezier(.2,.8,.2,1) backwards}
+body.calm .tab.mf-r,body.calm .tab.mf-l{animation-duration:.5s;animation-timing-function:ease}
+.tab>h2,.tab>.sub,.tab>.btn,.mz>h2,.mz>.cnt,.mz>.bigbtn{animation:mfRise .45s cubic-bezier(.2,.8,.2,1) backwards}
+.tab>.sub,.mz>.cnt{animation-delay:.05s}.tab>.btn{animation-delay:.1s}
+.pg>.empty,#lg>.empty{animation:mfRise .5s ease .12s backwards}
+#ni{transition:transform .42s cubic-bezier(.3,1.35,.5,1),background .8s}
+body.calm #ni{transition:transform .5s ease,background .8s}
+nav button.on i{animation:mfIco .3s ease}
+body.calm nav button.on i{animation:none}
+/* pressione elastica */
+.btn{transition:transform .2s,opacity .2s,scale .3s cubic-bezier(.3,2,.5,1)}
+nav button{transition:color .3s,background .3s,scale .3s cubic-bezier(.3,2,.5,1)}
+.ico,.vx,.ve,.ph,.lc{transition:scale .3s cubic-bezier(.3,2,.5,1)}
+.ico{transition:scale .3s cubic-bezier(.3,2,.5,1),rotate .3s cubic-bezier(.3,1.6,.5,1)}
+.rb{transition:scale .4s ease}
+.rb.dbtn{transition:width .9s cubic-bezier(.2,.8,.2,1),min-height .9s cubic-bezier(.2,.8,.2,1),font-size .9s ease,scale .4s ease}
+.btn:active,.bigbtn:active{transform:none}
+.btn:active,.ico:active,.vx:active,.ve:active,nav button:active{scale:.93;transition-duration:.08s}
+.ico:active{rotate:35deg}
+.bigbtn:active{scale:.93}
+.ph:active{scale:.95;transition-duration:.08s}
+.lc:active{scale:.965;transition-duration:.08s}
+body.calm .btn,body.calm .ico,body.calm nav button{transition-timing-function:ease}
+body.calm .btn:active,body.calm .ico:active,body.calm nav button:active,.rb:active{scale:.975;transition-duration:.1s}
+body.calm .ico:active{rotate:none}
+/* foto, lettere, tempo */
+.ph{animation:mfTile .45s cubic-bezier(.2,.8,.2,1) var(--d,0s) backwards}
+.ph img{animation:mfFade .6s ease calc(var(--d,0s) + .1s) backwards}
+.lc,#t2>.card{animation:mfLetter .5s cubic-bezier(.2,.8,.2,1) var(--d,0s) backwards}
+.ph:nth-child(2),.lc:nth-child(2),#t2>#ca{--d:.07s}
+.ph:nth-child(3),.lc:nth-child(3),#t2>#tg{--d:.14s}
+.ph:nth-child(4),.lc:nth-child(4){--d:.21s}
+.ph:nth-child(5),.lc:nth-child(5){--d:.27s}
+.ph:nth-child(6),.lc:nth-child(6){--d:.32s}
+.ph:nth-child(7),.lc:nth-child(7){--d:.37s}
+.ph:nth-child(n+8),.lc:nth-child(n+8){--d:.41s}
+/* fogli, avvisi */
+.ov{animation:mfFade .3s ease}
+.sheet{animation:mfSheet .42s cubic-bezier(.2,.85,.25,1)}
+.sh-h,.sh-b,.sh-f{animation:mfRise .4s cubic-bezier(.2,.8,.2,1) backwards}
+.sh-b{animation-delay:.06s}.sh-f{animation-delay:.1s}
+.txt span{animation:mfFade .5s ease backwards}
+.pv:not([hidden]){animation:mfZoom .45s cubic-bezier(.2,.8,.2,1) backwards}
+#toast{translate:0 18px;scale:.9;transition:opacity .3s,translate .45s cubic-bezier(.3,1.8,.5,1),scale .45s cubic-bezier(.3,1.8,.5,1)}
+#toast.on{translate:0 0;scale:1}
+#wb:not([hidden]){animation:mfWb .55s cubic-bezier(.3,1.4,.5,1) backwards}
+body.calm #toast{transition-timing-function:ease}
+body.calm #wb{animation-timing-function:ease}
+#vt,#vpn{transition:opacity .3s,translate .3s ease}
+#vw.hc #vt{translate:0 -16px}#vw.hc #vpn,#vw.zm #vpn{translate:0 16px}
+/* motivi */
+.rs.pop{animation:mfFlip .34s cubic-bezier(.2,.8,.3,1) .15s both}
+.mz>.bigbtn{animation:mfRise .45s ease backwards,mfBeat 2.4s ease-in-out .6s infinite}
+/* respira: solo movimenti lenti */
+.dots i{transition:background .6s,transform .9s ease}.dots i.on{transform:scale(1.25)}
+.gc{position:relative;transition:background .5s,transform .5s,scale .5s ease;animation:mfFade .9s ease backwards}
+.gc:nth-child(2){animation-delay:.12s}.gc:nth-child(3){animation-delay:.24s}.gc:nth-child(4){animation-delay:.36s}.gc:nth-child(5){animation-delay:.48s}
+.gc:active{scale:.95}
+.gc::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--ac);opacity:0;pointer-events:none}
+.gc.f::after{animation:mfRing 1.5s ease-out}
+.rv.on .how div{animation:mfFade .9s ease backwards}
+.rv.on .how div:nth-child(2){animation-delay:.25s}.rv.on .how div:nth-child(3){animation-delay:.5s}.rv.on .how div:nth-child(4){animation-delay:.75s}
+}
+/* cuore nero: alone chiaro dove il fondo è scuro */
+#toast{text-shadow:0 0 3px rgba(255,255,255,.55)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.hx,#mfx i,.hearts,.glow,#n3 i,#why:not(.pop) span){text-shadow:0 0 2px rgba(255,255,255,.85),0 0 9px rgba(255,255,255,.4)}}
+:root[data-theme="dark"] :is(.hx,#mfx i,.hearts,.glow,#n3 i,#why:not(.pop) span){text-shadow:0 0 2px rgba(255,255,255,.85),0 0 9px rgba(255,255,255,.4)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .note{text-shadow:0 0 3px rgba(255,255,255,.4)}}
+:root[data-theme="dark"] .note{text-shadow:0 0 3px rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+<div id="mfbg" aria-hidden="true"><i></i><i></i><i></i></div>
+<header><h1>Per Maria Francesca</h1><button class="ico" onclick="settings()" aria-label="Impostazioni">⚙︎</button></header>
+<main>
+<section class="tab" id="t0"><h2>Le nostre foto</h2><p class="sub">I momenti che vogliamo tenere con noi.</p><button class="btn" onclick="addP()">＋ Aggiungi una foto</button><div class="pg" id="pg"></div></section>
+<section class="tab" id="t1" hidden><h2>Lettere</h2><p class="sub">Parole scritte col cuore, da rileggere quando vuoi.</p><button class="btn" onclick="editL()">✎ Scrivi una lettera</button><div id="lg"></div></section>
+<section class="tab" id="t2" hidden><h2>Il nostro tempo</h2><p class="sub">Insieme dal 29 marzo 2026.</p><div class="card" id="cm"></div><div class="card" id="ca"></div><div class="card" id="tg"></div></section>
+<section class="tab" id="t3" hidden><div class="mz"><h2>Motivi</h2><div class="cnt" id="rc"></div><div class="note" id="rn"></div><div class="rs" id="why"><span>🖤</span></div><button class="bigbtn" onclick="nextR()">Perché ti amo?</button><div id="hh"></div></div></section>
+<section class="tab" id="t4" hidden><div class="rz">
+<div class="rv on" id="s0"><div class="rm"><div class="pulse"></div><p class="rt">Sei al sicuro.<br>Ci sono io.</p><button class="rb" onclick="goTo(7)">Ho bisogno di aiuto</button></div></div>
+<div class="rv" id="s7"><div class="rm"><p class="rt s">Come funziona</p><div class="how"><div><b>1</b><span>Inspira dal naso, per 4 secondi</span></div><div><b>2</b><span>Trattieni il fiato, per 4 secondi</span></div><div><b>3</b><span>Espira piano dalla bocca, per 4 secondi</span></div><div><b>4</b><span>Trattieni di nuovo, per 4 secondi</span></div></div><p class="cnt hw">Segui il quadrato: si allarga, resta, si restringe, resta. Lo ripetiamo 4 volte.</p></div><div class="rf"><button class="rb" onclick="goTo(1)">Iniziamo</button></div></div>
+<div class="rv" id="s1"><div class="pts" id="pts"></div><div class="rm"><div class="cnt" id="bc">Ciclo 1 di 4</div><p class="rt" id="bl">Inspira</p><div class="fig"><svg class="ring" viewBox="0 0 100 100"><circle class="rtk" cx="50" cy="50" r="47"/><circle class="rgp" id="rg" cx="50" cy="50" r="47" transform="rotate(-90 50 50)"/></svg><div class="bq" id="bq"></div><div class="bn" id="bn">4</div></div><div class="dots" id="bd"><i></i><i></i><i></i><i></i></div></div><div class="rf"><button class="rb alt sm" onclick="goTo(2)">Non passa</button></div></div>
+<div class="rv" id="s2"><div class="rm"><div class="dots" id="gd"><i></i><i></i><i></i><i></i><i></i></div><div id="gn">5</div><p class="rt s" id="gt"></p><div id="gc"></div></div><div class="rf"><button class="rb" id="ga" onclick="gNext()">Avanti</button><button class="rb alt sm" onclick="goTo(4)">Non passa</button></div></div>
+<div class="rv" id="s3"><div class="rm"><p class="rt">Come ti senti ora?</p><div class="dgrp"><button class="rb dbtn" onclick="goTo(5)">Sto meglio</button><button class="rb alt dbtn" onclick="goTo(2)">Non passa</button></div></div></div>
+<div class="rv" id="s4"><div class="rm"><p class="rt">Come ti senti ora?</p><div class="dgrp"><button class="rb dbtn" onclick="goTo(5)">Sto meglio</button><button class="rb alt dbtn" onclick="goTo(6)">Non passa</button></div></div></div>
+<div class="rv" id="s5"><div class="rm"><div class="glow">🖤</div><p class="rt s">Brava, ce l’hai fatta.<br>Sono fiero di te.<br>Riposa un attimo.</p></div><div class="rf"><a class="rb alt" target="_blank" rel="noopener" href="https://wa.me/393518029991?text=Amore%2C%20sto%20avendo%20un%20momento%20difficile.%20Puoi%20starmi%20vicino%3F">Scrivimi lo stesso</a><button class="rb alt" onclick="goTo(0)">Ricomincia</button></div></div>
+<div class="rv" id="s6"><div class="rm"><p class="rt">Non sei sola.<br>Scrivimi, sono qui.</p><a class="rb wa" target="_blank" rel="noopener" href="https://wa.me/393518029991?text=Amore%2C%20sto%20avendo%20un%20momento%20difficile.%20Puoi%20starmi%20vicino%3F">💬 Scrivimi su WhatsApp</a><div class="cnt">+39 351 802 9991</div><p class="tiny">Se l’ansia è molto forte o frequente, parlarne con un medico o uno psicologo è un gesto di cura verso te stessa.</p></div><div class="rf"><button class="rb alt" onclick="goTo(0)">Ricomincia</button></div></div>
+</div></section>
+</main>
+<nav id="nv"></nav>
+<div class="ov" id="ov" hidden onclick="if(event.target===this)closeS()"><div class="sheet" id="sh"></div></div>
+<div id="toast"></div><div id="wb" hidden onclick="this.hidden=true"></div>
+<div id="mfx" aria-hidden="true"></div>
+<div id="tl" class="tn"></div><div id="td" class="tn"></div>
+<div id="vw" hidden><div id="vst"><div id="vsl"><img id="vi" alt="" draggable="false"></div></div><div id="vt"><button class="vx" onclick="vClose()" aria-label="Chiudi">✕</button><span id="vc"></span><button class="ve" onclick="vEdit()">Modifica</button></div><div id="vpn"><small id="vd"></small><div id="vtx"></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=()=>{const x=new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const fd=s=>new Date(s+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2800)}
+function sheet(t,b,f){$("#sh").innerHTML=`<div class="sh-h"><h3>${t}</h3></div><div class="sh-b">${b}</div><div class="sh-f">${f}</div>`;$("#ov").hidden=false;document.body.style.overflow="hidden";mfDrop()}
+let warned=false;function warnS(){if(warned)return;warned=true;const w=$("#wb");w.textContent="I salvataggi potrebbero non restare su questo dispositivo: usa il link dell’app o fai un backup dalle impostazioni";w.hidden=false;setTimeout(()=>{w.hidden=true},14000)}
+function closeS(){try{mfBye()}catch(e){}$("#ov").hidden=true;$("#sh").innerHTML="";document.body.style.overflow=""}
+function arm(b,f){let a=false,t=b.textContent;b.onclick=()=>{if(a)return f();a=true;mfNudge(b);b.textContent="Tocca ancora per eliminare";setTimeout(()=>{a=false;b.textContent=t},3000)}}
+/* ---- IndexedDB ---- */
+let db;
+const openDB=()=>new Promise((res,rej)=>{const r=indexedDB.open("mf-regalo",1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("photos",{keyPath:"id",autoIncrement:true});d.createObjectStore("letters",{keyPath:"id",autoIncrement:true});d.createObjectStore("meta",{keyPath:"k"})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=(s,m,f)=>txw(s,m,f).catch(e=>{if(m==="readwrite")warnS();throw e}),txw=(s,m,f)=>new Promise((res,rej)=>{const t=db.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)});
+const all=s=>tx(s,"readonly",o=>o.getAll()),put=(s,v)=>tx(s,"readwrite",o=>o.put(v)),del=(s,i)=>tx(s,"readwrite",o=>o.delete(i)),clr=s=>tx(s,"readwrite",o=>o.clear());
+async function getMeta(k,d){try{const r=await tx("meta","readonly",o=>o.get(k));return r?r.v:d}catch(e){return d}}
+const setMeta=(k,v)=>put("meta",{k,v}).catch(()=>toast("Non riesco a salvare i progressi."));
+/* ---- Tabs ---- */
+const TABS=[["📷","Foto"],["💌","Lettere"],["⏳","Tempo"],["🖤","Motivi"],["🌿","Respira"]];
+$("#nv").innerHTML=TABS.map((t,i)=>`<button id="n${i}" onclick="show(${i})"><i>${t[0]}</i>${t[1]}</button>`).join("");
+function show(i){TABS.forEach((_,k)=>{$("#t"+k).hidden=k!==i;$("#n"+k).classList.toggle("on",k===i)});document.body.classList.toggle("calm",i===4);document.body.classList.toggle("fx",i===3);if(i!==4)goTo(0);window.scrollTo(0,0);mfTab(i)}
+/* ---- Foto ---- */
+let P=[],tmp=null;
+const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.8))};i.onerror=()=>rej(new Error("img"));i.src=u});
+async function loadP(){try{P=await all("photos")}catch(e){P=[];if(db)toast("Non riesco a leggere le foto.")}
+P.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+$("#pg").style.display=P.length?"grid":"block";
+$("#pg").innerHTML=P.length?P.map(p=>`<button class="ph" onclick="openV(${p.id})"><img src="${p.img}" alt="${E(p.cap)}"><span>${E(p.cap||fd(p.date))}</span></button>`).join(""):`<p class="empty">Aggiungi la nostra prima foto 📷<br>Ogni ricordo merita il suo posto.</p>`}
+function addP(){tmp=null;sheet("Nuova foto",`<label class="btn alt">Scegli una foto<input type="file" accept="image/*" hidden onchange="pick(this)"></label><img id="pp" class="pv" hidden alt=""><textarea id="pc" placeholder="Scrivi un commento…"></textarea><label class="lb">Data<input id="pd" type="date" value="${iso()}"></label>`,`<button class="btn main" onclick="saveP()">Salva</button><button class="btn ghost main" onclick="closeS()">Annulla</button>`)}
+async function pick(i){const f=i.files[0];if(!f)return;try{tmp=await shrink(f);const p=$("#pp");p.src=tmp;p.hidden=false}catch(e){toast("Non riesco a leggere questa foto.")}}
+async function saveP(){if(!tmp)return toast("Scegli prima una foto.");try{await put("photos",{img:tmp,cap:$("#pc").value.trim(),date:$("#pd").value||iso()});closeS();loadP()}catch(e){toast("Salvataggio non riuscito.")}}
+function viewP(id){const p=P.find(x=>x.id===id);if(!p)return;sheet("La nostra foto",`<img class="pv" src="${p.img}" alt=""><textarea id="pc" placeholder="Scrivi un commento…">${E(p.cap)}</textarea><label class="lb">Data<input id="pd" type="date" value="${E(p.date)}"></label>`,`<button class="btn main" onclick="updP(${id})">Salva</button><button class="btn ghost" onclick="closeS()">Chiudi</button><button class="btn del" id="dp">Elimina</button>`);arm($("#dp"),()=>delP(id))}
+async function updP(id){const p=P.find(x=>x.id===id);try{await put("photos",{...p,cap:$("#pc").value.trim(),date:$("#pd").value||p.date});closeS();loadP()}catch(e){toast("Modifica non riuscita.")}}
+async function delP(id){try{await del("photos",id);closeS();loadP()}catch(e){toast("Eliminazione non riuscita.")}}
+/* ---- Visualizzatore foto ---- */
+let vI=0,vS=1,vX=0,vY=0,vPush=false,vTap=0,vTm=0,g=null;const ptrs=new Map();
+const vOn=()=>!$("#vw").hidden;
+function vApply(a){const i=$("#vi");i.style.transition=a?"transform .28s ease":"none";i.style.transform=`translate(${vX}px,${vY}px) scale(${vS})`}
+function vClamp(){const r=$("#vst").getBoundingClientRect(),mx=(vS-1)*r.width/2,my=(vS-1)*r.height/2;vX=Math.max(-mx,Math.min(mx,vX));vY=Math.max(-my,Math.min(my,vY))}
+function vSetS(n){vS=Math.max(1,Math.min(5,n));if(vS<=1.001){vS=1;vX=vY=0}else vClamp();$("#vw").classList.toggle("zm",vS>1.02)}
+function vShow(n){mfSlide(vOn()?Math.sign(n-vI):0);vI=n;const p=P[n],i=$("#vi");vS=1;vX=vY=0;$("#vw").classList.remove("zm");i.style.transition="none";i.style.transform="none";i.className="";void i.offsetWidth;i.src=p.img;i.className="vf";$("#vc").textContent=(n+1)+" / "+P.length;$("#vd").textContent=fd(p.date);$("#vtx").textContent=p.cap||"";$("#vpn").scrollTop=0}
+function openV(id){const n=P.findIndex(x=>x.id===id);if(n<0)return;const mfT=mfThumb(id);vShow(n);const w=$("#vw");w.classList.remove("hc");w.hidden=false;void w.offsetWidth;w.classList.add("on");document.body.style.overflow="hidden";try{history.pushState({v:1},"");vPush=true}catch(e){vPush=false}mfHero(mfT)}
+function vHide(){mfVEnd();clearTimeout(vTm);const w=$("#vw");w.hidden=true;w.classList.remove("on");document.body.style.overflow="";ptrs.clear();g=null}
+function vClose(){const p=vPush;vPush=false;vHide();if(p){try{history.back()}catch(e){}}}
+function vEdit(){const id=P[vI].id;vClose();viewP(id)}
+addEventListener("popstate",()=>{vPush=false;if(vOn())vHide()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&vOn())vClose()});
+function vTapAt(x,y){const n=Date.now();if(n-vTap<300){vTap=0;clearTimeout(vTm);if(vS>1)vSetS(1);else{const r=$("#vst").getBoundingClientRect();vS=2.5;vX=-(x-(r.left+r.width/2))*(vS-1);vY=-(y-(r.top+r.height/2))*(vS-1);vClamp();$("#vw").classList.add("zm")}vApply(1);return}vTap=n;vTm=setTimeout(()=>$("#vw").classList.toggle("hc"),280)}
+(function(){const st=$("#vst");
+st.addEventListener("pointerdown",e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});try{st.setPointerCapture(e.pointerId)}catch(_){}
+if(ptrs.size===2){const[a,b]=[...ptrs.values()];g={pinch:1,d0:Math.hypot(a.x-b.x,a.y-b.y)||1,s0:vS,moved:1}}
+else if(ptrs.size===1)g={x0:e.clientX,y0:e.clientY,tx:vX,ty:vY,t:Date.now(),moved:0,dx:0}});
+st.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId)||!g)return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(g.pinch){if(ptrs.size>=2){const[a,b]=[...ptrs.values()];vSetS(g.s0*Math.hypot(a.x-b.x,a.y-b.y)/g.d0);vApply(0)}return}
+const dx=e.clientX-g.x0,dy=e.clientY-g.y0;if(Math.abs(dx)>8||Math.abs(dy)>8)g.moved=1;g.dx=dx;if(!g.moved)return;
+if(vS>1){vX=g.tx+dx;vY=g.ty+dy;vClamp();vApply(0)}else{vX=dx;vY=0;vApply(0)}});
+const up=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
+if(g&&g.pinch){if(ptrs.size===0){g=null;if(vS<1.05)vSetS(1);vApply(1)}else if(ptrs.size===1){const a=[...ptrs.values()][0];g={x0:a.x,y0:a.y,tx:vX,ty:vY,t:Date.now(),moved:1,dx:0}}return}
+if(ptrs.size||!g)return;const G=g;g=null;
+if(!G.moved&&Date.now()-G.t<350){vTapAt(e.clientX,e.clientY);return}
+if(vS===1){if(Math.abs(G.dx)>60){const n=vI+(G.dx<0?1:-1);if(n>=0&&n<P.length){vShow(n);return}}vX=0;vApply(1)}};
+st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up)})();
+/* ---- Lettere ---- */
+let L=[];
+async function loadL(){try{L=await all("letters")}catch(e){L=[];if(db)toast("Non riesco a leggere le lettere.")}
+L.sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+$("#lg").innerHTML=L.length?L.map(l=>`<button class="card lc" onclick="readL(${l.id})"><h3>${E(l.title||"Senza titolo")}</h3><small>${fd(l.date)}</small><p>${E(l.text)}</p></button>`).join(""):`<p class="empty">Scrivi la nostra prima lettera 💌<br>Anche poche righe, dette col cuore.</p>`}
+function editL(id){const l=L.find(x=>x.id===id)||{title:"",text:"",date:iso()};sheet(id?"Modifica lettera":"Nuova lettera",`<input id="lt" placeholder="Titolo" value="${E(l.title)}"><textarea id="lx" placeholder="Scrivi qui…">${E(l.text)}</textarea><label class="lb">Data<input id="ld" type="date" value="${E(l.date)}"></label>`,`<button class="btn main" onclick="saveL(${id||0})">Salva</button><button class="btn ghost main" onclick="closeS()">Annulla</button>`)}
+async function saveL(id){const v={title:$("#lt").value.trim(),text:$("#lx").value,date:$("#ld").value||iso()};if(!v.text.trim())return toast("Scrivi qualcosa prima di salvare.");if(id)v.id=id;try{await put("letters",v);closeS();loadL()}catch(e){toast("Salvataggio non riuscito.")}}
+function readL(id){const l=L.find(x=>x.id===id);if(!l)return;sheet(E(l.title||"Senza titolo"),`<small style="color:var(--mut)">${fd(l.date)}</small><div class="txt">${E(l.text)}</div>`,`<button class="btn main" onclick="editL(${id})">Modifica</button><button class="btn ghost" onclick="closeS()">Chiudi</button><button class="btn del" id="dl">Elimina</button>`);arm($("#dl"),()=>delL(id));mfReveal($("#sh .txt"))}
+async function delL(id){try{await del("letters",id);closeS();loadL()}catch(e){toast("Eliminazione non riuscita.")}}
+/* ---- Countdown ---- */
+const START=new Date(2026,2,29),DAY=864e5;
+const mt=(y,m)=>new Date(y,m,Math.min(29,new Date(y,m+1,0).getDate()));
+const box=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1e3);return `<div class="cd">${[[Math.floor(s/86400),"giorni"],[Math.floor(s%86400/3600),"ore"],[Math.floor(s%3600/60),"minuti"],[s%60,"secondi"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`};
+function tick(){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),y=n.getFullYear(),m=n.getMonth();
+const tot=Math.round((t0-START)/DAY);let mo=(y-2026)*12+(m-2);if(mt(y,m).getDate()>n.getDate()&&n.getDate()<mt(2026+Math.floor((m-2+12*(y-2026))/12),0).getDate()+0&&false){}
+let anc=mt(2026,2+mo);while(anc>t0&&mo>0){mo--;anc=mt(2026,2+mo)}
+const dd=Math.round((t0-anc)/DAY);
+mfPaint($("#tg"),`<div class="hap"><h3>Stiamo insieme da</h3></div><div class="tog"><div><b>${mo}</b><span>${mo===1?"mese":"mesi"}</span></div><div><b>${dd}</b><span>${dd===1?"giorno":"giorni"}</span></div><div><b>${tot}</b><span>giorni in tutto</span></div></div>`);
+const an=y>=2027&&m===2&&n.getDate()===29;
+if(an)mfPaint($("#ca"),`<div class="hap"><h3>Buon anniversario, amore mio 🖤</h3><p>Oggi festeggiamo ${y-2026} ${y-2026===1?"anno":"anni"} insieme. Grazie di esserci, ti amo più di ieri.</p></div><div class="hearts">🖤</div>`);
+else{let Y=Math.max(2027,y),t=new Date(Y,2,29);if(t<t0)t=new Date(Y+1,2,29);mfPaint($("#ca"),`<div class="hap"><h3>Al prossimo anniversario</h3><small style="color:var(--mut)">${fd(iso2(t))}</small></div>`+box(t-n))}
+const mv=mt(y,m).getDate()===n.getDate()&&t0>=mt(2026,3);
+if(mv)mfPaint($("#cm"),`<div class="hap"><h3>Buon mesiversario, amore 🌹</h3><p>Un altro mese insieme a te, e il mio cuore è sempre più pieno. Ti amo.</p></div><div class="hearts">🖤</div>`);
+else{let t=mt(y,m);if(t<t0)t=mt(y,m+1);mfPaint($("#cm"),`<div class="hap"><h3>Al prossimo mesiversario</h3><small style="color:var(--mut)">${fd(iso2(t))}</small></div>`+box(t-n))}}
+const iso2=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+/* ---- Motivi ---- */
+let seen=[],lastAll=false;
+function cnt(){const e=$("#rc"),s=seen.length+" / "+REASONS.length,c=e.textContent!==s;e.textContent=s;if(c)mfSnap(e)}
+async function loadR(){const ids=new Set(REASONS.map(r=>r.id)),s=await getMeta("seen",[]);seen=(Array.isArray(s)?s:[]).filter(i=>ids.has(i));cnt();if(seen.length&&seen.length===REASONS.length)$("#rn").textContent="Li hai letti tutti. Al prossimo tocco ricomincio, mescolati."}
+async function nextR(){let S=new Set(seen),rest=REASONS.filter(r=>!S.has(r.id)),msg="";
+if(!rest.length){seen=[];rest=REASONS.slice();msg="Nuovo giro, mescolato di nuovo 🖤"}
+const r=rest[Math.floor(Math.random()*rest.length)];seen.push(r.id);
+const w=$("#why");mfFlip(w);w.className="rs";void w.offsetWidth;fitR(w,r.t);hearts();w.className="rs pop";cnt();
+$("#rn").textContent=seen.length===REASONS.length?"Li hai letti tutti, amore. Il prossimo giro parte dal prossimo tocco, mescolato. 🖤":msg;
+mfLove(seen.length===REASONS.length);
+await setMeta("seen",seen)}
+/* ---- Motivi: adattamento testo e cuori ---- */
+function fitR(w,t){const sp=document.createElement("span");sp.textContent=t;w.replaceChildren(sp);w.scrollTop=0;let f=1;w.style.setProperty("--f",1);while(sp.offsetHeight>w.clientHeight-32&&f>.6){f=Math.round((f-.05)*100)/100;w.style.setProperty("--f",f)}}
+function hearts(){const h=$("#hh");for(let i=0;i<3;i++){while(h.children.length>=6)h.firstChild.remove();const e=document.createElement("i");e.className="hx";e.textContent="🖤";e.style.left=(15+Math.random()*70)+"%";e.style.fontSize=(20+Math.random()*14)+"px";e.style.animationDelay=(i*.15)+"s";e.onanimationend=()=>e.remove();setTimeout(()=>e.remove(),2800);h.appendChild(e)}}
+/* ---- Respira ---- */
+let cur=0,tm=0,t0=0,gi=0,wl=null;
+const GR=[[5,"Nomina 5 cose che vedi"],[4,"Nomina 4 cose che puoi toccare"],[3,"Nomina 3 cose che senti"],[2,"Nomina 2 cose che puoi annusare"],[1,"Nomina 1 cosa che puoi assaporare"]];
+const PH=["Inspira","Trattieni","Espira","Trattieni"];
+function vib(n){try{navigator.vibrate&&navigator.vibrate(n||30)}catch(e){}}
+async function lock(){try{if(wl||!navigator.wakeLock)return;wl=await navigator.wakeLock.request("screen");if(cur<1||cur>4)unlock()}catch(e){wl=null}}
+function unlock(){try{if(wl)wl.release()}catch(e){}wl=null}
+function tint(l,d,s){for(const[id,v]of[["#tl",l],["#td",d]]){const e=$(id);e.style.transitionDuration=s+"s";e.style.opacity=v}}
+function goTo(n){clearTimeout(tm);tm=0;cur=n;
+for(let k=0;k<8;k++)$("#s"+k).classList.toggle("on",k===n);
+if(n!==1)tint(0,0,1);
+if(n===1)bStart();
+if(n===2){gi=0;gRender()}
+if(n===3||n===4){const bs=document.querySelectorAll("#s"+n+" .dbtn");bs.forEach(b=>b.classList.remove("big"));void $("#s"+n).offsetWidth;bs.forEach(b=>b.classList.add("big"))}
+if(n>=1&&n<=4)lock();else unlock()}
+function bStart(){const q=$("#bq");q.style.transition="none";q.style.transform="scale(.6)";q.style.opacity=.55;void q.offsetWidth;t0=performance.now();bTick(0)}
+function bTick(k){if(k>=64)return goTo(3);
+if(k%4===0)bPhase(Math.floor(k%16/4),Math.floor(k/16)+1);
+{const n=$("#bn");n.className="bn";void n.offsetWidth;n.textContent=4-k%4;n.className="bn tk"}
+tm=setTimeout(()=>bTick(k+1),Math.max(0,t0+(k+1)*1000-performance.now()))}
+function bPhase(p,c){const q=$("#bq"),r=$("#rg"),big=p<2;
+$("#bl").textContent=PH[p];mfSoft($("#bl"));$("#bc").textContent="Ciclo "+c+" di 4";
+document.querySelectorAll("#bd i").forEach((d,k)=>d.classList.toggle("on",k<c));
+q.style.transition="transform 4s ease-in-out,opacity 4s ease-in-out";q.style.transform="scale("+(big?1:.6)+")";q.style.opacity=big?1:.55;
+r.style.transition="none";r.style.strokeDashoffset=295.3;void r.getBoundingClientRect();r.style.transition="stroke-dashoffset 4s linear";r.style.strokeDashoffset=0;
+tint(big?.25:0,big?0:.22,4);vib(30)}
+function gRender(){const a=GR[gi],t=$("#gt"),n=$("#gn");n.className="";t.className="rt s";void t.offsetWidth;n.textContent=a[0];t.textContent=a[1];n.className="pop";t.className="rt s pop";
+$("#gc").innerHTML=Array.from({length:a[0]},()=>'<button class="gc" aria-label="Segna"></button>').join("");
+document.querySelectorAll("#gd i").forEach((d,k)=>d.classList.toggle("on",k<=gi));
+$("#ga").textContent=gi===4?"Ho finito":"Avanti"}
+function gNext(){if(gi<4){gi++;gRender()}else goTo(4)}
+$("#gc").addEventListener("click",e=>{const b=e.target.closest(".gc");if(b){b.classList.toggle("f");vib(20)}});
+$("#pts").innerHTML=Array.from({length:12},(_,i)=>{const z=6+Math.floor(Math.random()*8);return `<i class="pt" style="left:${(i*8.3+Math.random()*5)%96}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*7}s;animation-delay:-${Math.random()*10}s"></i>`}).join("");
+/* ---- Impostazioni e backup ---- */
+function settings(){sheet("Impostazioni",`<p>I tuoi ricordi restano solo su questo dispositivo: foto e lettere non vengono inviate a nessuno.</p>`,`<button class="btn main" onclick="exp()">Esporta backup</button><label class="btn alt main">Importa backup<input type="file" accept="application/json,.json" hidden onchange="imp(this)"></label><button class="btn ghost main" onclick="closeS()">Chiudi</button>`)}
+async function exp(){try{const d=await claude.use("downloads");if(!d)return toast("Il salvataggio di file non è disponibile qui.");const j=JSON.stringify({v:1,photos:await all("photos"),letters:await all("letters"),seen:await getMeta("seen",[])});await d.save({filename:"backup-maria-francesca.json",data:new Blob([j],{type:"application/json"})})}catch(e){if(!e||e.code!=="declined")toast("Backup non riuscito.")}}
+async function imp(i){const f=i.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.photos)||!Array.isArray(d.letters))throw 0;await clr("photos");await clr("letters");for(const p of d.photos)await put("photos",p);for(const l of d.letters)await put("letters",l);await setMeta("seen",Array.isArray(d.seen)?d.seen:[]);closeS();await Promise.all([loadP(),loadL(),loadR()]);toast("Backup importato 🖤")}catch(e){toast("Questo file non sembra un backup valido.")}}
+async function init(){show(0);tick();setInterval(tick,1000);try{db=await openDB()}catch(e){warnS()}await Promise.all([loadP(),loadL(),loadR()])}
+/* ---- Animazioni (solo presentazione) ---- */
+const mfRM=matchMedia("(prefers-reduced-motion: reduce)");
+const mfOK=()=>!mfRM.matches&&!!document.body.animate;
+const mfOn=t=>!document.hidden&&!$("#t"+t).hidden;
+const mfEase="cubic-bezier(.2,.8,.2,1)",MFMAX=24;
+let mfCur=-1,mfK=1,mfRaf=0;
+$("#nv").insertAdjacentHTML("afterbegin",'<span id="ni" aria-hidden="true"></span>');
+function mfTab(i){const p=mfCur;mfCur=i;$("#nv").style.setProperty("--i",i);if(p===i)return;mfClear();const t=$("#t"+i);t.classList.remove("mf-l","mf-r");if(p>=0)t.classList.add(i>p?"mf-r":"mf-l");if(i===2){mfCount();mfParty()}}
+/* particelle: al massimo MFMAX, rimosse a fine animazione */
+function mfClear(){$("#mfx").replaceChildren()}
+function mfBit(txt,cls,css,k,o){const x=$("#mfx");if(x.childElementCount>=MFMAX)return;const e=document.createElement("i");e.textContent=txt;e.className=cls;Object.assign(e.style,css);x.appendChild(e);const a=e.animate(k,{fill:"both",...o});a.onfinish=a.oncancel=()=>e.remove()}
+function mfRain(t,n){if(!mfOK()||!mfOn(t))return;const W=innerWidth,H=innerHeight;for(let i=0;i<n;i++){const pet=i%3!==0,s=11+Math.random()*10,dx=Math.random()*140-70,r=Math.random()*540-270;
+mfBit(pet?"":["🖤","🖤","🌸","🖤"][i%4],pet?(i%2?"mf-pet":"mf-pet s"):"",{left:Math.random()*(W-30)+"px",top:"-34px",...(pet?{width:s+"px",height:s+"px"}:{fontSize:s+8+"px"})},[{transform:"translate(0,0) rotate(0deg)",opacity:0},{opacity:.95,offset:.12},{opacity:.85,offset:.75},{transform:`translate(${dx}px,${H*.85}px) rotate(${pet?r:r/8}deg)`,opacity:0}],{duration:2600+Math.random()*1600,delay:i*70,easing:"cubic-bezier(.35,.2,.6,.9)"})}}
+function mfBurst(x,y,n,d){if(!mfOK()||!mfOn(3))return;for(let i=0;i<n;i++){const a=Math.PI*2*(i+Math.random()*.6)/n,r=d*(.5+Math.random()*.5),dx=Math.cos(a)*r,dy=Math.sin(a)*r-d*.35;
+mfBit(["🖤","🖤","🖤","🖤"][i%4],"",{left:x-12+"px",top:y-12+"px",fontSize:15+Math.random()*14+"px"},[{transform:"translate(0,0) scale(.3)",opacity:0},{transform:`translate(${dx*.75}px,${dy*.75}px) scale(1.15)`,opacity:1,offset:.4},{transform:`translate(${dx}px,${dy+55}px) scale(.8)`,opacity:0}],{duration:750+Math.random()*400,easing:"cubic-bezier(.2,.7,.4,1)"})}}
+function mfParty(){if($("#t2 .hearts"))mfRain(2,MFMAX)}
+document.addEventListener("visibilitychange",()=>{document.documentElement.classList.toggle("mf-off",document.hidden);if(document.hidden)mfClear()});
+mfRM.addEventListener&&mfRM.addEventListener("change",mfClear);
+/* Tempo: aggiorna solo ciò che cambia, cifra per cifra */
+function mfNum(b,anim){const v=+b.dataset.v,s=String(mfK<1?Math.round(v*mfK):v),old=[...b.children],d=old.length-s.length;
+const nu=[...s].map((c,k)=>{let e=old[k+d];if(e&&e.textContent===c)return e;if(!e||d!==0){e=document.createElement("i");e.className="dg"}e.textContent=c;if(anim&&mfOK())e.animate([{opacity:0,transform:"translateY(-.35em)"},{opacity:1,transform:"none"}],{duration:280,easing:mfEase});return e});
+if(d!==0)b.replaceChildren(...nu)}
+function mfPaint(el,h){const sig=h.replace(/>[^<]*</g,"><");
+if(el.mfSig!==sig){el.mfSig=sig;el.innerHTML=h;el.querySelectorAll(".cd b,.tog b").forEach(b=>{b.dataset.v=b.textContent;b.textContent="";mfNum(b)});if(el.querySelector(".hearts"))mfParty();return}
+const t=document.createElement("template");t.innerHTML=h;const now=el.querySelectorAll("*:not(.dg)");
+t.content.querySelectorAll("*").forEach((z,k)=>{const a=now[k];if(!a)return;if(a.dataset.v!==undefined){if(a.dataset.v!==z.textContent){a.dataset.v=z.textContent;mfNum(a,mfK===1&&mfOn(2))}}else if(!z.childElementCount&&a.textContent!==z.textContent)a.textContent=z.textContent})}
+function mfCount(){cancelAnimationFrame(mfRaf);mfK=1;if(!mfOK())return;const s=performance.now(),draw=()=>document.querySelectorAll("#t2 b[data-v]").forEach(b=>mfNum(b));
+const step=n=>{const p=Math.max(0,Math.min(1,(n-s)/900));mfK=p<1?1-Math.pow(1-p,3):1;draw();if(p<1)mfRaf=requestAnimationFrame(step)};mfK=0;draw();mfRaf=requestAnimationFrame(step)}
+/* ripple: disegnato in uno strato a parte, i pulsanti non vengono modificati */
+document.addEventListener("pointerdown",e=>{if(!mfOK()||e.button>0||!e.target.closest)return;const b=e.target.closest("button,.btn,.rb");if(!b||b.matches(".ph,.gc"))return;
+const r=b.getBoundingClientRect(),c=getComputedStyle(b),calm=document.body.classList.contains("calm"),box=document.createElement("div"),dot=document.createElement("i"),x=e.clientX-r.left,y=e.clientY-r.top,R=Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y));
+box.className="mf-rip";Object.assign(box.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",borderRadius:c.borderRadius,color:c.color});
+Object.assign(dot.style,{left:x-R+"px",top:y-R+"px",width:2*R+"px"});box.append(dot);document.body.append(box);
+dot.animate([{transform:"scale(.15)",opacity:calm?.14:.28},{transform:"scale(1)",opacity:0}],{duration:calm?1100:300,easing:"ease-out"}).onfinish=()=>box.remove()},{capture:true,passive:true});
+document.addEventListener("pointercancel",()=>document.querySelectorAll(".mf-rip").forEach(e=>e.remove()),{capture:true});
+document.addEventListener("touchstart",()=>{},{passive:true});
+/* fogli: una copia senza ID esce di scena mentre il foglio vero è già chiuso */
+function mfDrop(){document.querySelectorAll(".mf-gone").forEach(e=>e.remove())}
+function mfBye(){mfDrop();const o=$("#ov");if(o.hidden||!$("#sh").firstChild||!document.body.animate)return;
+const g=o.cloneNode(true),y=($("#sh .sh-b")||{}).scrollTop||0;g.classList.add("mf-gone");g.setAttribute("aria-hidden","true");g.inert=true;
+g.querySelectorAll('input[type="file"]').forEach(e=>e.remove());
+[g,...g.querySelectorAll("*")].forEach(e=>["id","onclick","onchange"].forEach(a=>e.removeAttribute(a)));
+o.after(g);const b=g.querySelector(".sh-b");if(b)b.scrollTop=y;const end=()=>g.remove(),opt={duration:260,easing:"ease-in",fill:"forwards"};
+g.animate([{opacity:1},{opacity:0}],opt).onfinish=end;if(!mfRM.matches)g.firstElementChild.animate([{transform:"none"},{transform:"translateY(70%)"}],opt);setTimeout(end,400)}
+function mfReveal(el){if(!el||!mfOK())return;const s=el.textContent,p=s.match(/\n|[^\n.!?…]*[.!?…]+[ \t]*|[^\n.!?…]+/g);if(!p||p.join("")!==s)return;let k=0;const step=Math.min(130,900/p.filter(x=>x.trim()).length);
+el.replaceChildren(...p.map(x=>{if(!x.trim())return document.createTextNode(x);const e=document.createElement("span");e.textContent=x;e.style.animationDelay=Math.round(180+k++*step)+"ms";return e}))}
+function mfNudge(b){if(mfOK())b.animate([{translate:"0px"},{translate:"-7px"},{translate:"5px"},{translate:"-3px"},{translate:"0px"}],{duration:300})}
+/* visualizzatore: #vi resta di vApply(), si animano solo #vsl e copie temporanee */
+function mfVEnd(){document.querySelectorAll(".mf-hero,.mf-vg").forEach(e=>e.remove());const l=$("#vsl");l.getAnimations&&l.getAnimations().forEach(a=>a.cancel())}
+function mfSlide(d){mfVEnd();if(!d||!mfOK())return;const i=$("#vi"),g=document.createElement("div"),c=document.createElement("img");g.className="mf-vg";c.alt="";c.src=i.src;c.style.transform=i.style.transform;g.append(c);$("#vst").append(g);
+g.animate([{transform:"none",opacity:1},{transform:`translateX(${-d*100}%)`,opacity:0}],{duration:320,easing:mfEase,fill:"forwards"}).onfinish=()=>g.remove();
+$("#vsl").animate([{transform:`translateX(${d*70}%)`,opacity:0},{transform:"none",opacity:1}],{duration:340,easing:mfEase})}
+function mfThumb(id){const m=$(`#pg .ph[onclick="openV(${Number(id)})"] img`);return m&&m.naturalWidth?{r:m.parentNode.getBoundingClientRect(),src:m.src,w:m.naturalWidth,h:m.naturalHeight}:null}
+function mfHero(t){if(!t||!mfOK())return;const s=$("#vst"),r=s.getBoundingClientRect(),c=getComputedStyle(s),n=k=>parseFloat(c[k])||0,W=r.width-n("paddingLeft")-n("paddingRight"),H=r.height-n("paddingTop")-n("paddingBottom"),k=Math.min(W/t.w,H/t.h),w=t.w*k,h=t.h*k,x=r.left+n("paddingLeft")+(W-w)/2,y=r.top+n("paddingTop")+(H-h)/2,m=document.createElement("img");
+m.className="mf-hero";m.alt="";m.src=t.src;Object.assign(m.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px"});document.body.append(m);$("#vi").className="";
+const o={duration:360,easing:mfEase};$("#vsl").animate([{opacity:0},{opacity:0,offset:.9},{opacity:1}],{duration:360});
+m.animate([{transform:`translate(${t.r.left+t.r.width/2-x-w/2}px,${t.r.top+t.r.height/2-y-h/2}px) scale(${Math.max(t.r.width/w,t.r.height/h)})`},{transform:"none"}],o).onfinish=()=>m.remove()}
+$("#vst").addEventListener("pointerdown",mfVEnd);
+/* motivi */
+function mfSnap(e){if(mfOK()&&mfOn(3))e.animate([{transform:"scale(1)"},{transform:"scale(1.45)",offset:.35},{transform:"scale(.92)",offset:.7},{transform:"scale(1)"}],{duration:300,easing:"ease-out"})}
+function mfFlip(w){document.querySelectorAll(".mf-card").forEach(e=>e.remove());if(!mfOK()||!mfOn(3))return;const g=document.createElement("div");g.className="rs mf-card";g.setAttribute("aria-hidden","true");g.style.cssText=`left:${w.offsetLeft}px;top:${w.offsetTop}px;width:${w.offsetWidth}px;height:${w.offsetHeight}px;font-size:${getComputedStyle(w).fontSize}`;
+g.append(...[...w.childNodes].map(n=>n.cloneNode(true)));w.parentNode.append(g);g.scrollTop=w.scrollTop;
+g.animate([{transform:"perspective(900px) rotateY(0deg)",opacity:1},{transform:"perspective(900px) rotateY(90deg)",opacity:.3}],{duration:150,easing:"ease-in",fill:"forwards"}).onfinish=()=>g.remove();setTimeout(()=>g.remove(),300)}
+function mfLove(all){if(!mfOK()||!mfOn(3))return;if(all){mfClear();mfRain(3,MFMAX);$("#rn").animate([{opacity:0,transform:"scale(.7)"},{opacity:1,transform:"scale(1.08)",offset:.7},{opacity:1,transform:"scale(1)"}],{duration:500,easing:"ease-out"})}else{const r=$(".bigbtn").getBoundingClientRect();mfBurst(r.left+r.width/2,r.top+12,10,130)}}
+/* respira: sola dissolvenza lenta */
+function mfSoft(e){if(e.animate)e.animate([{opacity:.15},{opacity:1}],{duration:900,easing:"ease"})}
+// === REASONS START ===
+const REASONS=[
+{id:1,t:"Ti amo perché il tuo sorriso riesce a sistemarmi la giornata anche quando è partita storta."},
+{id:2,t:"Ti amo perché i tuoi occhi dicono tutto quello che a volte le parole non riescono a dire."},
+{id:3,t:"Ti amo perché la tua risata è il suono più contagioso che conosca, e con te non riesco a non ridere."},
+{id:4,t:"Amo il modo in cui il tuo profumo resta addosso a me anche dopo che ci siamo salutati."},
+{id:5,t:"Ti amo perché la tua voce, anche solo per dirmi buongiorno, ha il potere di calmarmi."},
+{id:6,t:"Amo il modo in cui mi ascolti: senza fretta, senza distrarti, come se ogni mia parola contasse davvero."},
+{id:7,t:"Ti amo perché i tuoi abbracci sono il posto più sicuro in cui io sia mai stato."},
+{id:8,t:"Amo come mi guardi: mi fai sentire visto, capito e scelto, tutto insieme."},
+{id:9,t:"Ti amo perché la tua dolcezza non è mai forzata, ti viene naturale come respirare."},
+{id:10,t:"Ti amo perché la tua gentilezza arriva a tutti, e io ho la fortuna di vederla ogni giorno da vicino."},
+{id:11,t:"Amo il modo in cui cammini, leggera e decisa, come se il mondo dovesse farsi da parte con garbo."},
+{id:12,t:"Ti amo perché i tuoi capelli mi fanno venire voglia di accarezzarli ogni volta che ti siedi accanto a me."},
+{id:13,t:"Amo come ti vesti: sembra sempre che tu sappia esattamente chi sei, senza bisogno di dimostrarlo."},
+{id:14,t:"Ti amo perché la tua ironia mi sorprende sempre: arriva nel momento giusto e mi fa scoppiare a ridere."},
+{id:15,t:"Amo il tuo modo di fare, così tuo e così riconoscibile che lo distinguerei tra mille persone."},
+{id:16,t:"Ti amo perché la tua intelligenza non ha bisogno di farsi notare: si sente in ogni cosa che dici."},
+{id:17,t:"Ti amo perché la tua creatività trasforma le cose semplici in idee che io non avrei mai immaginato."},
+{id:18,t:"Amo il tuo entusiasmo, perché quando qualcosa ti piace lo vivi al massimo e lo regali anche a me."},
+{id:19,t:"Ti amo perché ti emozioni davvero, senza filtri, e questo mi insegna a sentire di più."},
+{id:20,t:"Ti amo perché la tua allegria si accende all’improvviso e illumina la stanza intera."},
+{id:21,t:"Amo i tuoi gesti spontanei, quelli che non pianifichi e che per questo valgono più di mille promesse."},
+{id:22,t:"Ti amo persino quando ti arrabbi, perché anche in quei momenti resti te stessa, sincera e senza trucchi."},
+{id:23,t:"Amo il tuo modo di parlare, le pause, le espressioni, il tono che usi quando sei sicura di avere ragione."},
+{id:24,t:"Ti amo perché quando mi tieni la mano sento che non c’è bisogno di aggiungere altro."},
+{id:25,t:"Ti amo perché il tuo sostegno c’è sempre, e mi fa credere di poter fare cose che da solo non farei."},
+{id:26,t:"Ti amo perché la tua sincerità mi dice sempre la verità, anche quando sarebbe più facile tacerla."},
+{id:27,t:"Amo la tua pazienza con me, con i miei difetti e con i miei giorni storti."},
+{id:28,t:"Ti amo perché quando ti addormenti accanto a me sembri affidarmi la parte più tranquilla di te."},
+{id:29,t:"Amo i tuoi messaggi, perché bastano due righe tue per farmi sorridere davanti allo schermo come uno sciocco."},
+{id:30,t:"Ti amo perché cucini con cura, e ogni piatto che prepari sa di attenzione prima ancora che di sapore."},
+{id:31,t:"Amo la tua timidezza, quel momento in cui abbassi lo sguardo e io mi innamoro un po’ di più."},
+{id:32,t:"Ti amo perché la tua sicurezza mi rassicura e mi fa sentire che insieme possiamo affrontare qualsiasi cosa."},
+{id:33,t:"Ammiro il modo in cui risolvi i problemi: mantieni la testa lucida e trovi sempre una strada."},
+{id:34,t:"Ti amo perché i tuoi sogni sono grandi e luminosi, e voglio esserci quando li realizzerai."},
+{id:35,t:"Amo le tue passioni, perché quando parli di ciò che ami ti brillano gli occhi in un modo unico."},
+{id:36,t:"Amo come canti: lo fai con il cuore, senza preoccuparti di niente, e io resto ad ascoltarti incantato."},
+{id:37,t:"Amo come balli, perché ti lasci andare e a me viene voglia di lasciarmi andare con te."},
+{id:38,t:"Ti amo per i tuoi scherzi, che arrivano quando meno me lo aspetto e mi fanno dimenticare ogni pensiero."},
+{id:39,t:"Ti amo per la nostra complicità: ci basta uno sguardo per capirci e per scoppiare a ridere insieme."},
+{id:40,t:"Amo il modo in cui mi vizi, con piccole attenzioni che mi fanno sentire speciale senza che io debba chiedere niente."},
+{id:41,t:"Ti amo perché ti prendi cura di me come se fosse la cosa più naturale del mondo."},
+{id:42,t:"Ti amo per la tua energia, che mi trascina fuori dalla pigrizia e mi fa venire voglia di fare."},
+{id:43,t:"Amo la tua calma, perché nei momenti più confusi è lei che mi riporta con i piedi per terra."},
+{id:44,t:"Amo come arrossisci: succede senza preavviso e ogni volta vorrei fermare il tempo per guardarti ancora."},
+{id:45,t:"Ti amo per i tuoi pensieri, perché con te anche le conversazioni più semplici diventano le più belle della giornata."},
+{id:46,t:"Amo le tue battute, perché sono tue e basta, e nessun altro le direbbe nello stesso modo."},
+{id:47,t:"Amo come ti stupisci davanti alle piccole cose, perché mi ricordi che il mondo sa ancora meravigliare."},
+{id:48,t:"Ti amo per la tua unicità: potrei cercare ovunque e non troverei nessuna persona uguale a te."},
+{id:49,t:"Ti amo perché hai un cuore enorme, e mi sento fortunato a viverci dentro."},
+{id:50,t:"Ti amo semplicemente perché sei tu, in ogni tua parte e in ogni tuo giorno."},
+{id:51,t:"Ti amo perché con te anche un martedì qualunque sembra un giorno da ricordare."},
+{id:52,t:"Ti amo perché accanto a te mi sento più leggero, più sincero e più vicino a ciò che voglio essere."},
+{id:53,t:"Amo come mi fai sentire a casa, anche quando non siamo in nessun posto in particolare."},
+{id:54,t:"Ti amo perché con te non devo recitare nessuna parte: posso essere semplicemente me stesso."},
+{id:55,t:"Amo che con te il silenzio non pesi mai, e sia già una forma di conversazione."},
+{id:56,t:"Ti amo perché mi hai insegnato che l’amore può essere tranquillo, senza giochi e senza dubbi."},
+{id:57,t:"Ti amo per come affronti le difficoltà: respiri, ti rialzi, e mi insegni a fare lo stesso."},
+{id:58,t:"Amo la tua forza silenziosa, quella che non fa rumore ma sposta le montagne."},
+{id:59,t:"Ti amo perché anche nei giorni difficili provi a cercare qualcosa di buono."},
+{id:60,t:"Ti amo perché so che, qualunque cosa succeda, voglio stringerti la mano e affrontarla insieme a te."},
+{id:61,t:"Immagino un futuro in cui ci svegliamo insieme senza fretta, e ti amo perché è l’unico che desidero."},
+{id:62,t:"Ti amo perché quando penso al domani, nelle mie immagini ci sei sempre tu, vicino a me."},
+{id:63,t:"Immagino di invecchiare accanto a te, ridendo delle stesse battute, e questo pensiero mi riempie di pace."},
+{id:64,t:"Ti amo perché con te voglio costruire cose piccole e grandi, un giorno alla volta."},
+{id:65,t:"Ti amo perché dopo otto mesi mi fai battere il cuore come il primo giorno."},
+{id:66,t:"Ti amo perché in questi otto mesi ogni giorno con te ha reso più bella la mia vita."},
+{id:67,t:"Ti amo perché con te il tempo corre e allo stesso tempo si ferma, in un modo bellissimo."},
+{id:68,t:"Ti amo perché quando sei tra le mie braccia il resto del mondo smette di fare rumore."},
+{id:69,t:"Ti amo perché mi fai venire voglia di essere una versione migliore di me, senza mai chiedermelo."},
+{id:70,t:"Ti amo perché ti importa davvero di come sto, e te ne accorgi anche quando dico che va tutto bene."},
+{id:71,t:"Ti amo anche per le cose buffe: quando ridiamo di niente e non riusciamo più a smettere."},
+{id:72,t:"Ti amo perché sai farmi ridere anche quando sono di cattivo umore, e poi fingi che non fosse merito tuo."},
+{id:73,t:"Ti amo perché sai essere seria quando serve e giocosa quando ne ho più bisogno."},
+{id:74,t:"Ti amo abbastanza da lasciarti l’ultimo pezzo di dolce, e per me è un segno d’amore enorme."},
+{id:75,t:"Ti amo perché hai il potere di farmi dimenticare il telefono, le notifiche e qualsiasi altra cosa."},
+{id:76,t:"Ti amo perché con te perfino le cose più normali diventano un piccolo evento da raccontare."},
+{id:77,t:"Ti amo perché quando ti vedo arrivare il mio cuore fa una capriola che non riesco a controllare."},
+{id:78,t:"Amo il momento in cui ti rivedo dopo qualche giorno e mi accorgo di quanto mi sei mancata."},
+{id:79,t:"Ti amo perché la tua presenza mi ricorda che la felicità vive anche nelle cose piccole e quotidiane."},
+{id:80,t:"Ti amo perché con te ho capito che amare significa sentirsi liberi e al sicuro nello stesso momento."},
+{id:81,t:"Ti amo perché hai portato nella mia vita un colore che non sapevo nemmeno mancasse."},
+{id:82,t:"Ti amo perché la tua fiducia in me mi dà il coraggio di crederci anch’io."},
+{id:83,t:"Ti amo perché mi accetti così come sono, e proprio per questo mi viene voglia di migliorare."},
+{id:84,t:"Ti amo perché riesci a rendere speciale una giornata normale con un gesto da nulla."},
+{id:85,t:"Ti amo perché con te ho capito che certe cose, quando sono giuste, non hanno bisogno di spiegazioni."},
+{id:86,t:"Ti amo quando mi prendi in giro con dolcezza, perché so che dietro c’è sempre affetto."},
+{id:87,t:"Ti amo quando ti vedo concentrata su qualcosa, perché metti tutta te stessa in ogni cosa che fai."},
+{id:88,t:"Ti amo quando mi stringi forte senza dire niente, perché in quel momento dici tutto."},
+{id:89,t:"Ti amo quando mi parli e dal tuo tono capisco subito come stai, perché ormai ti conosco un po’ di più."},
+{id:90,t:"Amo il modo in cui la tua dolcezza e la tua grinta convivono nella stessa persona, senza litigare mai."},
+{id:91,t:"Ti amo perché con te ho scoperto che essere innamorati può essere anche un bellissimo modo di essere amici."},
+{id:92,t:"Ti amo perché, quando sei triste, la tua tristezza mi tocca come se fosse mia, e vorrei solo stringerti."},
+{id:93,t:"Ti amo perché mi hai fatto capire che la complicità è un linguaggio che si impara solo in due."},
+{id:94,t:"Ti amo perché so che ogni tua parola di conforto vale più di mille consigli."},
+{id:95,t:"Amo il modo in cui scegli ogni giorno di esserci, con piccoli gesti che dicono più di ogni promessa."},
+{id:96,t:"Ti amo perché ogni volta che ti guardo penso: che fortuna che sia proprio lei."},
+{id:97,t:"Ti amo perché con te ho imparato che la dolcezza è una forma di coraggio."},
+{id:98,t:"Ti amo perché ci sei, e a volte la cosa più grande che si possa dire a qualcuno è proprio questa."},
+{id:99,t:"Ti amo perché qualunque sia la strada che ci aspetta, io voglio percorrerla con te accanto."},
+{id:100,t:"Ti amo, Maria Francesca, in tutti i modi in cui si può amare una persona, e ne scopro uno nuovo ogni giorno."}
+];
+// === REASONS END ===
+init();
+</script>
+</body>
+</html>
