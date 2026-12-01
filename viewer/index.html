@@ -107,6 +107,31 @@ nav button.on i{animation:mfIco .5s ease}
 #vw:not([hidden]){animation:mfFade .25s ease}#vi img{animation:mfZoom .3s cubic-bezier(.2,.8,.2,1) backwards}
 #ov:not([hidden]){animation:mfFade .25s ease}#ov:not([hidden]) .sheet{animation:mfSheet .35s cubic-bezier(.2,.8,.2,1)}
 }
+
+/* ---- allineamento all'app di lei + barra migliorata ---- */
+html{background:var(--bg)}
+body{background:transparent;min-height:100vh;line-height:1.6}
+h1,h2,h3{font-style:italic;font-weight:600}
+h2{font-size:34px;margin:10px 0 4px}.sub{margin:0 0 16px}
+header{padding:calc(14px + env(safe-area-inset-top,0px)) 18px 4px}
+main{max-width:560px;padding:8px 18px calc(104px + env(safe-area-inset-bottom,0px))}
+.btn{min-height:54px;transition:transform .2s,opacity .2s}
+.card{border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 6px 20px -14px var(--ac)}
+.empty{padding:36px 12px}
+.pg{grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ph span{padding:20px 10px 8px;background:linear-gradient(transparent,rgba(40,10,20,.7));display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;white-space:normal;text-overflow:clip}
+.lc h3{font-size:24px;color:var(--ac)}.lc p{-webkit-line-clamp:3;line-clamp:3}
+.sh-h h3{font-size:28px;color:var(--ac)}
+.sheet{border-radius:26px 26px 0 0;max-height:88dvh}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;z-index:20;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -22px var(--ac)}
+nav button{min-height:58px;border-radius:16px;padding:6px 0 4px;font-size:12.5px;letter-spacing:.2px;transition:color .3s,background .3s,transform .15s}
+nav button:active{transform:scale(.94)}
+nav button.on{color:var(--ac);background:var(--soft);font-weight:700}
+nav button i{margin-bottom:1px}
+#vw{background:#080406}
+#vw .top{position:absolute;top:0;left:0;right:0;z-index:2;padding-bottom:28px;background:linear-gradient(rgba(0,0,0,.65),transparent)}
+#vw .x{width:56px;height:56px;font-size:26px}
+#vc{position:absolute;left:0;right:0;bottom:0;padding-top:24px;background:linear-gradient(transparent,rgba(0,0,0,.84) 22%)}
 </style>
 </head>
 <body>
