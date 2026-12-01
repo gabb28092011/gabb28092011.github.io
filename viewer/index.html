@@ -70,9 +70,47 @@ input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px
 .txt{white-space:pre-wrap}
 .code{font:700 34px/1.2 Nunito,monospace;letter-spacing:.18em;text-align:center;background:var(--card);border:1px dashed var(--ac);border-radius:16px;padding:16px 8px;margin:10px 0;user-select:all}
 .note{color:var(--mut);font-size:15px}
+
+/* ---- animazioni, come nell'app di lei ---- */
+#mfbg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#mfbg i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(circle closest-side,var(--soft),transparent);opacity:.55}
+#mfbg i:nth-child(1){top:-42vmax;right:-45vmax}#mfbg i:nth-child(2){bottom:-40vmax;left:-50vmax}
+#mfbg i:nth-child(3){top:28%;left:35%;width:55vmax;height:55vmax;opacity:.28}
+.empty::before{content:"🖤";display:block;font-size:30px;margin-bottom:6px}
+.sheet input:focus,#lg input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--soft)}
+@keyframes mfFade{from{opacity:0}}@keyframes mfDown{from{opacity:0;transform:translateY(-16px)}}
+@keyframes mfNav{from{opacity:0;transform:translateY(100%)}}@keyframes mfRise{from{opacity:0;transform:translateY(16px)}}
+@keyframes mfR{from{opacity:0;transform:translateX(44px)}}@keyframes mfL{from{opacity:0;transform:translateX(-44px)}}
+@keyframes mfTile{from{opacity:0;transform:translateY(22px) scale(.88)}}@keyframes mfLetter{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes mfSheet{from{transform:translateY(100%)}}@keyframes mfZoom{from{opacity:0;transform:scale(.92)}}
+@keyframes mfDrift{to{transform:translate(7vmax,5vmax) scale(1.12)}}@keyframes mfIco{40%{transform:translateY(-4px) scale(1.28)}}
+@keyframes mfFloat{50%{transform:translateY(-6px)}}@keyframes mfBeat{0%,40%,100%{transform:scale(1)}8%{transform:scale(1.06)}16%{transform:scale(1)}24%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:no-preference){
+header{animation:mfDown .5s cubic-bezier(.2,.8,.2,1) backwards}
+nav{animation:mfNav .5s cubic-bezier(.2,.8,.2,1) .08s backwards}
+#mfbg i{animation:mfDrift 22s ease-in-out infinite alternate}
+#mfbg i:nth-child(2){animation-duration:28s;animation-delay:-9s;animation-direction:alternate-reverse}
+#mfbg i:nth-child(3){animation-duration:34s;animation-delay:-15s}
+#lg>*{animation:mfRise .5s cubic-bezier(.2,.8,.2,1) backwards}
+#lg>:nth-child(2){animation-delay:.06s}#lg>:nth-child(3){animation-delay:.12s}#lg>:nth-child(4){animation-delay:.18s}#lg>:nth-child(5){animation-delay:.24s}#lg>:nth-child(6){animation-delay:.3s}
+main>section{animation:mfRise .4s cubic-bezier(.2,.8,.2,1) backwards}
+main>section.mf-r{animation:mfR .38s cubic-bezier(.2,.8,.2,1) backwards}main>section.mf-l{animation:mfL .38s cubic-bezier(.2,.8,.2,1) backwards}
+main>section>h2,main>section>.sub{animation:mfRise .45s cubic-bezier(.2,.8,.2,1) backwards}main>section>.sub{animation-delay:.05s}
+.empty{animation:mfRise .5s ease .12s backwards}.empty::before{animation:mfFloat 3s ease-in-out infinite}
+.ph{animation:mfTile .5s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .15s}.ph:active{transform:scale(.95)}
+.ph:nth-child(2){animation-delay:.05s}.ph:nth-child(3){animation-delay:.1s}.ph:nth-child(4){animation-delay:.15s}.ph:nth-child(5){animation-delay:.2s}.ph:nth-child(6){animation-delay:.25s}.ph:nth-child(n+7){animation-delay:.3s}
+.lc{animation:mfLetter .5s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .15s}.lc:active{transform:scale(.98)}
+.lc:nth-child(2){animation-delay:.07s}.lc:nth-child(3){animation-delay:.14s}.lc:nth-child(4){animation-delay:.21s}.lc:nth-child(n+5){animation-delay:.28s}
+#t-aiuto .card{animation:mfRise .45s cubic-bezier(.2,.8,.2,1) backwards}
+.chip.run,.chip.bad{animation:mfBeat 2.4s ease-in-out infinite}
+nav button.on i{animation:mfIco .5s ease}
+#vw:not([hidden]){animation:mfFade .25s ease}#vi img{animation:mfZoom .3s cubic-bezier(.2,.8,.2,1) backwards}
+#ov:not([hidden]){animation:mfFade .25s ease}#ov:not([hidden]) .sheet{animation:mfSheet .35s cubic-bezier(.2,.8,.2,1)}
+}
 </style>
 </head>
 <body>
+<div id="mfbg" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <section id="lg" hidden>
   <h1>Vicino a lei</h1>
@@ -245,6 +283,7 @@ async function logout(){await sb.auth.signOut();closeS()}
 
 $("#lb").onclick=()=>login();
 $("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+{const ord=["foto","lettere","aiuto"],g0=go;window.go=function(t){const f=tab;g0(t);if(f!==tab){const e=$("#t-"+tab);e.classList.remove("mf-r","mf-l");void e.offsetWidth;e.classList.add(ord.indexOf(tab)>ord.indexOf(f)?"mf-r":"mf-l")}}}
 start();
 </script>
 </body>
