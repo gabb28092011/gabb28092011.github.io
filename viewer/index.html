@@ -370,10 +370,10 @@ async function savePhNew(){const f=$("#af").files[0];if(!f)return say("Scegli un
   const u=await sb.storage.from("photos").upload(path,blob,{contentType:"image/jpeg"});if(u.error)throw u.error;
   const w=await sb.from("photos").insert({pairing_id:p,local_id:lid,path,cap:$("#ec").value.trim(),date:$("#ed").value||today(),author:"viewer"});
   if(w.error){await sb.storage.from("photos").remove([path]);throw w.error}
-  closeS();loadPhotos()}catch(e){b.disabled=false;say("Non riesco a salvare la foto.")}}
+  closeS();loadPhotos()}catch(e){b.disabled=false;say("Non riesco a salvare la foto: "+(e===0?"abbinamento non trovato":(e&&e.message)||e))}}
 function addLt(){sheet("Nuova lettera",`<input id="et" placeholder="Titolo"><textarea id="eb" style="min-height:200px" placeholder="Scrivi qui…"></textarea><label class="note">Data<input id="ed" type="date" value="${today()}"></label><p class="err" id="se"></p>`,`<button class="btn" onclick="saveLtNew()">Salva</button><button class="btn ghost" onclick="closeS()">Annulla</button>`)}
 async function saveLtNew(){const body=$("#eb").value;if(!body.trim())return say("Scrivi qualcosa prima di salvare.");
- try{const p=await getPid();if(!p)throw 0;const w=await sb.from("letters").insert({pairing_id:p,local_id:rid(),title:$("#et").value.trim(),body,date:$("#ed").value||today(),author:"viewer"});if(w.error)throw w.error;closeS();loadLetters()}catch(e){say("Non riesco a salvare.")}}
+ try{const p=await getPid();if(!p)throw 0;const w=await sb.from("letters").insert({pairing_id:p,local_id:rid(),title:$("#et").value.trim(),body,date:$("#ed").value||today(),author:"viewer"});if(w.error)throw w.error;closeS();loadLetters()}catch(e){say("Non riesco a salvare: "+(e===0?"abbinamento non trovato":(e&&e.message)||e))}}
 $("#addph").onclick=addPh;$("#addlt").onclick=addLt;
 start();
 </script>
