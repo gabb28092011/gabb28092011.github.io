@@ -501,6 +501,16 @@ for(const p of await all("photos")){const r=rpm.get(String(p.id));if(!r||sy.p[p.
 for(const l of await all("letters")){const r=rlm.get(String(l.id));if(!r||sy.l[l.id]===undefined)continue;
  const kl=hs((l.title||"")+"|"+(l.text||"")+"|"+l.date),kr=hs((r.title||"")+"|"+(r.body||"")+"|"+r.date);
  if(kl===sy.l[l.id]&&kr!==kl){await put("letters",{...l,title:r.title||"",text:r.body||"",date:r.date});sy.l[l.id]=kr;chL=1}}
+/* nuovi elementi aggiunti da Gabriele: li copio sul telefono */
+{let nw=0;const np=await c.from("photos").select("local_id,path,cap,date").eq("pairing_id",pid).eq("author","viewer");
+if(!np.error)for(const r of np.data){const id=Number(r.local_id);if(sy.p[id]!==undefined||lp.some(x=>x.id===id))continue;
+const sg=await c.storage.from("photos").createSignedUrl(r.path,300);if(sg.error)continue;
+const bl=await(await fetch(sg.data.signedUrl)).blob(),img=await new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=ko;f.readAsDataURL(bl)});
+await put("photos",{id,img,cap:r.cap||"",date:r.date});sy.p[id]=hs((r.cap||"")+"|"+r.date+"|"+img.length);chP=1;nw++}
+const nl=await c.from("letters").select("local_id,title,body,date").eq("pairing_id",pid).eq("author","viewer");
+if(!nl.error)for(const r of nl.data){const id=Number(r.local_id);if(sy.l[id]!==undefined||ll.some(x=>x.id===id))continue;
+await put("letters",{id,title:r.title||"",text:r.body||"",date:r.date});sy.l[id]=hs((r.title||"")+"|"+(r.body||"")+"|"+r.date);chL=1;nw++}
+if(nw)toast("Gabriele ha aggiunto qualcosa 🖤")}
 await setMeta("sy",sy);
 if(chP)loadP();if(chL)loadL();
 if(dl)toast("Gabriele ha eliminato qualcosa di condiviso 🖤")}
