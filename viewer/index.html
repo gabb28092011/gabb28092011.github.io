@@ -24,6 +24,7 @@ h1{font-size:30px;color:var(--ac)}h2{font-size:28px;margin:14px 0 4px}
 [hidden]{display:none!important}
 header{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 4px}
 main{padding:6px 18px calc(96px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto}
+.cd,.tog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}.tog{grid-template-columns:repeat(3,1fr)}.cd div,.tog div{background:var(--soft);border-radius:14px;padding:10px 4px}.cd b,.tog b{display:block;font-size:24px}.cd span,.tog span{font-size:12px;color:var(--mut)}.hap h3{margin:0}.hap p{margin:6px 0 0}
 .sub{color:var(--mut);margin:0 0 14px}
 .ico{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;color:var(--ink);cursor:pointer}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 20px;border:0;border-radius:18px;background:var(--ac);color:var(--on);font:700 17px Nunito,sans-serif;cursor:pointer}
@@ -156,13 +157,15 @@ textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:
 <div id="app" hidden>
   <header><h1>Maria Francesca</h1><button class="ico" id="gear" aria-label="Impostazioni">⚙︎</button></header>
   <main>
-    <section id="t-foto"><h2>Foto</h2><p class="sub">I momenti che salva.</p><div class="pg" id="pg"></div></section>
-    <section id="t-lettere" hidden><h2>Lettere</h2><p class="sub">Le parole che scrive.</p><div id="lt"></div></section>
+    <section id="t-foto"><h2>Foto</h2><p class="sub">I momenti che salva.</p><button class="btn" id="addph">＋ Aggiungi una foto</button><div class="pg" id="pg"></div></section>
+    <section id="t-lettere" hidden><h2>Lettere</h2><p class="sub">Le parole che scrive.</p><button class="btn" id="addlt">✎ Scrivi una lettera</button><div id="lt"></div></section>
+    <section id="t-tempo" hidden><h2>Il nostro tempo</h2><p class="sub">Insieme dal 29 marzo 2026.</p><div class="card" id="cm"></div><div class="card" id="ca"></div><div class="card" id="tg"></div></section>
     <section id="t-aiuto" hidden><h2>Aiuto</h2><p class="sub">Quando usa il tasto «Ho bisogno di aiuto».</p><div id="ev"></div></section>
   </main>
   <nav>
     <button data-t="foto" class="on"><i>📷</i>Foto</button>
     <button data-t="lettere"><i>💌</i>Lettere</button>
+    <button data-t="tempo"><i>⏳</i>Tempo</button>
     <button data-t="aiuto"><i>🖤</i>Aiuto<span class="nb" id="nb" hidden></span></button>
   </nav>
 </div>
@@ -215,8 +218,8 @@ function enter(){
 async function loadAll(){await Promise.all([loadPhotos(),loadLetters(),loadEvents()])}
 
 /* ---------- tab ---------- */
-function go(t){if(!["foto","lettere","aiuto"].includes(t))t="foto";tab=t;
- for(const k of["foto","lettere","aiuto"])$("#t-"+k).hidden=k!==t;
+function go(t){if(!["foto","lettere","tempo","aiuto"].includes(t))t="foto";tab=t;
+ for(const k of["foto","lettere","tempo","aiuto"])$("#t-"+k).hidden=k!==t;
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
  if(t==="aiuto")$("#nb").hidden=true;
  if(location.hash.slice(1)!==t)history.replaceState(null,"","#"+t);window.scrollTo(0,0)}
@@ -338,7 +341,40 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-del]
   if(r.error)throw r.error;if(!(r.data&&r.data.length))throw 0;
   if(k==="ph"||k==="lt")closeS();loadAll()}
  catch(err){b.disabled=false;b.dataset.a="";b.textContent=b.dataset.t||"Elimina";say("Non riesco a eliminare. Hai eseguito lo script SQL dei permessi?")}});
-{const ord=["foto","lettere","aiuto"],g0=go;window.go=function(t){const f=tab;g0(t);if(f!==tab){const e=$("#t-"+tab);e.classList.remove("mf-r","mf-l");void e.offsetWidth;e.classList.add(ord.indexOf(tab)>ord.indexOf(f)?"mf-r":"mf-l")}}}
+{const ord=["foto","lettere","tempo","aiuto"],g0=go;window.go=function(t){const f=tab;g0(t);if(f!==tab){const e=$("#t-"+tab);e.classList.remove("mf-r","mf-l");void e.offsetWidth;e.classList.add(ord.indexOf(tab)>ord.indexOf(f)?"mf-r":"mf-l")}}}
+
+/* ---------- tempo (copiato dall'app di lei) ---------- */
+const START=new Date(2026,2,29),DAY=864e5,fl=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
+const mt=(y,m)=>new Date(y,m,Math.min(29,new Date(y,m+1,0).getDate()));
+const box=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1e3);return `<div class="cd">${[[Math.floor(s/86400),"giorni"],[Math.floor(s%86400/3600),"ore"],[Math.floor(s%3600/60),"minuti"],[s%60,"secondi"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`};
+function tick(){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),y=n.getFullYear(),m=n.getMonth();
+ const tot=Math.round((t0-START)/DAY);let mo=(y-2026)*12+(m-2),anc=mt(2026,2+mo);while(anc>t0&&mo>0){mo--;anc=mt(2026,2+mo)}
+ const dd=Math.round((t0-anc)/DAY);
+ $("#tg").innerHTML=`<div class="hap"><h3>Stanno insieme da</h3></div><div class="tog"><div><b>${mo}</b><span>${mo===1?"mese":"mesi"}</span></div><div><b>${dd}</b><span>${dd===1?"giorno":"giorni"}</span></div><div><b>${tot}</b><span>giorni in tutto</span></div></div>`;
+ if(y>=2027&&m===2&&n.getDate()===29)$("#ca").innerHTML=`<div class="hap"><h3>Buon anniversario 🖤</h3><p>Oggi festeggiate ${y-2026} ${y-2026===1?"anno":"anni"} insieme.</p></div>`;
+ else{let Y=Math.max(2027,y),t=new Date(Y,2,29);if(t<t0)t=new Date(Y+1,2,29);$("#ca").innerHTML=`<div class="hap"><h3>Al prossimo anniversario</h3><small style="color:var(--mut)">${fl(t)}</small></div>`+box(t-n)}
+ if(mt(y,m).getDate()===n.getDate()&&t0>=mt(2026,3))$("#cm").innerHTML=`<div class="hap"><h3>Buon mesiversario 🌹</h3></div>`;
+ else{let t=mt(y,m);if(t<t0)t=mt(y,m+1);$("#cm").innerHTML=`<div class="hap"><h3>Al prossimo mesiversario</h3><small style="color:var(--mut)">${fl(t)}</small></div>`+box(t-n)}}
+tick();setInterval(()=>{if(tab==="tempo"&&!document.hidden)tick()},1000);
+
+/* ---------- aggiungere foto e lettere (compaiono anche sul telefono di lei) ---------- */
+const today=()=>new Date().toLocaleDateString("sv-SE"),rid=()=>1e9+Math.floor(Math.random()*9e8);
+let PID=null;
+async function getPid(){if(PID)return PID;
+ for(const t of["help_events","photos","letters"]){const{data}=await sb.from(t).select("pairing_id").limit(1);if(data&&data[0]){PID=data[0].pairing_id;return PID}}
+ return null}
+const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("img")),"image/jpeg",.8)};i.onerror=()=>rej(new Error("img"));i.src=u});
+function addPh(){sheet("Aggiungi una foto",`<input type="file" id="af" accept="image/*"><textarea id="ec" placeholder="Commento"></textarea><label class="note">Data<input id="ed" type="date" value="${today()}"></label><p class="err" id="se"></p>`,`<button class="btn" id="afs" onclick="savePhNew()">Salva</button><button class="btn ghost" onclick="closeS()">Annulla</button>`)}
+async function savePhNew(){const f=$("#af").files[0];if(!f)return say("Scegli una foto.");const b=$("#afs");b.disabled=true;
+ try{const p=await getPid();if(!p)throw 0;const lid=rid(),path=p+"/"+lid+".jpg",blob=await shrink(f);
+  const u=await sb.storage.from("photos").upload(path,blob,{contentType:"image/jpeg"});if(u.error)throw u.error;
+  const w=await sb.from("photos").insert({pairing_id:p,local_id:lid,path,cap:$("#ec").value.trim(),date:$("#ed").value||today(),author:"viewer"});
+  if(w.error){await sb.storage.from("photos").remove([path]);throw w.error}
+  closeS();loadPhotos()}catch(e){b.disabled=false;say("Non riesco a salvare la foto.")}}
+function addLt(){sheet("Nuova lettera",`<input id="et" placeholder="Titolo"><textarea id="eb" style="min-height:200px" placeholder="Scrivi qui…"></textarea><label class="note">Data<input id="ed" type="date" value="${today()}"></label><p class="err" id="se"></p>`,`<button class="btn" onclick="saveLtNew()">Salva</button><button class="btn ghost" onclick="closeS()">Annulla</button>`)}
+async function saveLtNew(){const body=$("#eb").value;if(!body.trim())return say("Scrivi qualcosa prima di salvare.");
+ try{const p=await getPid();if(!p)throw 0;const w=await sb.from("letters").insert({pairing_id:p,local_id:rid(),title:$("#et").value.trim(),body,date:$("#ed").value||today(),author:"viewer"});if(w.error)throw w.error;closeS();loadLetters()}catch(e){say("Non riesco a salvare.")}}
+$("#addph").onclick=addPh;$("#addlt").onclick=addLt;
 start();
 </script>
 </body>
