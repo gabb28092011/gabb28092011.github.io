@@ -407,7 +407,9 @@ async function getPid(){if(PID)return PID;
  for(const t of["help_events","photos","letters"]){const{data}=await sb.from(t).select("pairing_id").limit(1);if(data&&data[0]){PID=data[0].pairing_id;return PID}}
  return null}
 const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("img")),"image/jpeg",.8)};i.onerror=()=>rej(new Error("img"));i.src=u});
-function addPh(){sheet("Aggiungi una foto",`<input type="file" id="af" accept="image/*"><textarea id="ec" placeholder="Commento"></textarea><label class="note">Data<input id="ed" type="date" value="${today()}"></label><p class="err" id="se"></p>`,`<button class="btn" id="afs" onclick="savePhNew()">Salva</button><button class="btn ghost" onclick="closeS()">Annulla</button>`)}
+function addPh(){sheet("Aggiungi una foto",`<input type="file" id="af" accept="image/*" hidden><button type="button" class="btn alt" id="afb">📷 Scegli una foto</button><img id="afp" alt="" hidden style="display:block;width:100%;max-height:38dvh;object-fit:contain;border-radius:18px;margin:10px 0 0"><textarea id="ec" placeholder="Commento"></textarea><label class="note">Data<input id="ed" type="date" value="${today()}"></label><p class="err" id="se"></p>`,`<button class="btn" id="afs" onclick="savePhNew()">Salva</button><button class="btn ghost" onclick="closeS()">Annulla</button>`);
+ $("#afb").onclick=()=>$("#af").click();
+ $("#af").onchange=()=>{const f=$("#af").files[0];if(!f)return;const im=$("#afp");im.src=URL.createObjectURL(f);im.hidden=false;$("#afb").textContent="📷 Cambia foto"}}
 async function savePhNew(){const f=$("#af").files[0];if(!f)return say("Scegli una foto.");const b=$("#afs");b.disabled=true;
  try{const p=await getPid();if(!p)throw 0;const lid=rid(),path=p+"/"+lid+".jpg",blob=await shrink(f);
   const u=await sb.storage.from("photos").upload(path,blob,{contentType:"image/jpeg"});if(u.error)throw u.error;
