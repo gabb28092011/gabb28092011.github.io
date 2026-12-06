@@ -481,15 +481,16 @@ function addPh(){phF=null;sheet("Aggiungi una foto",`<input type="file" id="af" 
  $("#af").onchange=async()=>{const f0=$("#af").files[0];if(!f0)return;const im=$("#afp"),nt=$("#afn");$("#afb").textContent="📷 Cambia foto";nt.hidden=true;im.hidden=true;phF=null;
   let f;try{f=new File([await f0.arrayBuffer()],f0.name,{type:f0.type})}catch(e){nt.textContent="Non riesco a leggere questa foto, provane un'altra. [v3 "+e.name+"]";nt.hidden=false;return}
   phF=f;im.onload=()=>{im.hidden=false};im.onerror=()=>{im.hidden=true;nt.textContent="Anteprima non disponibile, la foto verrà salvata comunque. [v3 "+(f.type||"?")+" "+Math.round(f.size/1024)+"KB]";nt.hidden=false};im.src=URL.createObjectURL(await shrink(f))}}
-async function savePhNew(){const f=phF||$("#af").files[0];if(!f)return say("Scegli una foto.");const b=$("#afs");b.disabled=true;
+async function savePhNew(){const f=phF||$("#af").files[0];if(!f)return say("Scegli una foto.");const b=$("#afs");b.disabled=true;const cp=$("#ec").value.trim(),dt=$("#ed").value||today();
  try{const p=await getPid();if(!p)throw 0;const lid=rid(),blob=await shrink(f),ty=blob.type||f.type||"application/octet-stream",ex=blob!==f?"jpg":({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","image/heic":"heic","image/heif":"heif"})[ty]||(/\.([a-z0-9]{2,5})$/i.exec(f.name||"")||[])[1]||"jpg",path=p+"/"+lid+"."+ex.toLowerCase();
   const u=await sb.storage.from("photos").upload(path,blob,{contentType:ty});if(u.error)throw u.error;
-  const w=await sb.from("photos").insert({pairing_id:p,local_id:lid,path,cap:$("#ec").value.trim(),date:$("#ed").value||today(),author:"viewer"});
+  const w=await sb.from("photos").insert({pairing_id:p,local_id:lid,path,cap:cp,date:dt,author:"viewer"});
   if(w.error){await sb.storage.from("photos").remove([path]);throw w.error}
   closeS();loadPhotos()}catch(e){console.error(e);b.disabled=false;say(e===0?"Non trovo l'abbinamento: riprova tra poco.":"Non riesco a salvare la foto, riprova o scegline un'altra. [v3 "+(f.type||"?")+" "+Math.round(f.size/1024)+"KB "+((e&&(e.name+": "+e.message))||e)+"]")}}
 function addLt(){sheet("Nuova lettera",`<input id="et" placeholder="Titolo"><textarea id="eb" style="min-height:200px" placeholder="Scrivi qui…"></textarea><label class="note">Data<input id="ed" type="date" value="${today()}"></label><p class="err" id="se"></p>`,`<button class="btn" onclick="saveLtNew()">Salva</button><button class="btn ghost" onclick="closeS()">Annulla</button>`)}
-async function saveLtNew(){const body=$("#eb").value;if(!body.trim())return say("Scrivi qualcosa prima di salvare.");
- try{const p=await getPid();if(!p)throw 0;const w=await sb.from("letters").insert({pairing_id:p,local_id:rid(),title:$("#et").value.trim(),body,date:$("#ed").value||today(),author:"viewer"});if(w.error)throw w.error;closeS();loadLetters()}catch(e){say("Non riesco a salvare: "+(e===0?"abbinamento non trovato":(e&&e.message)||e))}}
+let ltBusy=0;
+async function saveLtNew(){if(ltBusy)return;const body=$("#eb").value;if(!body.trim())return say("Scrivi qualcosa prima di salvare.");ltBusy=1;const ti=$("#et").value.trim(),da=$("#ed").value||today();
+ try{const p=await getPid();if(!p)throw 0;const w=await sb.from("letters").insert({pairing_id:p,local_id:rid(),title:ti,body,date:da,author:"viewer"});if(w.error)throw w.error;closeS();loadLetters()}catch(e){say("Non riesco a salvare: "+(e===0?"abbinamento non trovato":(e&&e.message)||e))}finally{ltBusy=0}}
 $("#addph").onclick=addPh;$("#addlt").onclick=addLt;
 start();
 </script>
