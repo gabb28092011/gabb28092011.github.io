@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -183,6 +182,60 @@ main{overflow-x:clip}
 #mfbg i:nth-child(2){bottom:-40vmax;left:-50vmax}
 #mfbg i:nth-child(3){top:28%;left:35%;width:55vmax;height:55vmax;opacity:.28}
 nav{grid-template-columns:repeat(4,1fr)}
+
+/* ==== rifinitura grafica condivisa (identica nelle due app) ==== */
+:root{--e:cubic-bezier(.2,.8,.2,1);--e-in:cubic-bezier(.4,0,1,1);--t1:180ms;--t2:260ms;--t3:350ms;--sk:rgba(74,31,44,.07);--sh-s:0 1px 2px var(--sk),0 8px 20px -14px var(--ac)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sk:rgba(0,0,0,.34)}}
+:root[data-theme="dark"]{--sk:rgba(0,0,0,.34)}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{text-wrap:balance}
+h2{letter-spacing:-.012em;line-height:1.1}
+.sub{font-size:16px;line-height:1.55;text-wrap:pretty}
+.ico{box-shadow:var(--sh-s)}
+.btn,.rb{letter-spacing:.01em}
+.btn:not(.alt):not(.ghost):not(.del){box-shadow:0 10px 22px -14px var(--ac)}
+.card{box-shadow:var(--sh-s)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.empty{margin:16px 0;border:1px dashed var(--line);border-radius:22px;line-height:1.55;text-wrap:pretty}
+nav{background:var(--card);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 -10px 28px -22px var(--ac)}
+nav button{letter-spacing:.015em}
+.sheet{box-shadow:0 -18px 48px -26px rgba(40,10,20,.5)}
+.sheet::before{content:"";flex:none;width:40px;height:4px;border-radius:4px;background:var(--line);background:color-mix(in srgb,var(--mut) 40%,transparent);margin:9px auto -8px}
+/* lettere: data e autore */
+.lc h3{line-height:1.18;letter-spacing:-.005em}
+.lc small{display:block;margin-top:3px;font-size:13.5px;letter-spacing:.02em}
+.lc p{line-height:1.55;margin-top:8px}
+.by{font:italic 600 1.12em "Cormorant Garamond",Georgia,serif;color:var(--ac);letter-spacing:.01em}
+.by::before{content:"·";font-style:normal;color:var(--mut);margin:0 .5em}
+.dl{display:block;color:var(--mut);font-size:14px;letter-spacing:.02em;margin:0 0 2px;min-height:0;text-align:left}
+.txt{line-height:1.75;text-wrap:pretty}
+/* foto: spazio riservato, segnaposto morbido, dissolvenza a immagine pronta */
+.ph{box-shadow:var(--sh-s);background:var(--soft)}
+.ph::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(105deg,transparent 30%,color-mix(in srgb,var(--card) 60%,transparent) 50%,transparent 70%);transform:translateX(-100%)}
+.ph::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);pointer-events:none}
+.ph:has(img.rdy)::before{animation:none;opacity:0}
+.ph:has(img.bad)::before{animation:none;opacity:0}
+.ph:not(:has(img))::before{animation:none;opacity:0}
+.ph img{position:relative;z-index:1;opacity:0;transform:scale(1.015);transition:opacity var(--t3) var(--e),transform var(--t3) var(--e);animation:mfSafe 1ms linear 6s forwards}
+.ph img.rdy{opacity:1;transform:none}
+.ph span{z-index:2;font-weight:600;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+@keyframes mfSafe{to{opacity:1;transform:none}}
+@keyframes mfShim{to{transform:translateX(100%)}}
+@keyframes mfBreath{50%{transform:scale(1.5);opacity:.25}}
+@media(prefers-reduced-motion:no-preference){.ph::before{animation:mfShim 1.7s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none;transform:none}}
+
+#ov{background:rgba(40,10,20,.5)}
+.mf-gone{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(40,10,20,.5)}
+.mf-gone,.mf-gone *{pointer-events:none!important;animation:none!important;transition:none!important}
+input,textarea{box-shadow:inset 0 1px 2px var(--sk)}
+#vi{position:relative}
+#vi::before{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle,var(--soft),transparent 70%);opacity:.55}
+#vi img{position:relative;z-index:1;opacity:0;transition:opacity var(--t2) var(--e);animation:mfSafe 1ms linear 5s forwards}
+#vi img.rdy{opacity:1}
+#vc small{font-size:13px;letter-spacing:.03em}
+@media(prefers-reduced-motion:no-preference){#vi::before{animation:mfBreath 1.6s ease-in-out infinite}#vi img{animation:mfZoom .3s var(--e) backwards,mfSafe 1ms linear 5s forwards}}
+@media(prefers-reduced-motion:reduce){#vi img{transition:none}}
 </style>
 </head>
 <body>
@@ -225,6 +278,9 @@ nav{grid-template-columns:repeat(4,1fr)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
+/* immagini: segna come pronta (dissolvenza) o fallita (resta il segnaposto) */
+document.addEventListener("load",e=>{const i=e.target;if(i&&i.tagName==="IMG")i.classList.add("rdy")},true);
+document.addEventListener("error",e=>{const i=e.target;if(i&&i.tagName==="IMG")i.classList.add("bad")},true);
 /* ← da compilare dopo aver creato il progetto Supabase (vedi SETUP.md).
    url + anon key sono PUBBLICHE per progettazione. MAI la service_role. vapid = chiave PUBBLICA VAPID. */
 const CFG={url:"https://tydmmbshapkznikgxfng.supabase.co",key:"sb_publishable_IP_1WulssChvi6RAM5E0Vg__-CU_Rhy",vapid:"BMt19iY8xvT46SD_IvUy_cH4YBgPOEhe0s-oZ-4kES8KwmaMZUwSio4HXqA-2DOnQ2mqYj5r2nJ-i5MDq-bN7F4"};
@@ -281,13 +337,14 @@ async function loadPhotos(){
  const{data,error}=await sb.from("photos").select("id,path,cap,date").order("date",{ascending:false}).order("local_id",{ascending:false});
  if(error)return;PH=data||[];await sign(PH.map(p=>p.path));
  $("#pg").style.display=PH.length?"grid":"block";
- $("#pg").innerHTML=PH.length?PH.map((p,i)=>`<button class="ph" data-i="${i}">${urlC[p.path]?`<img loading="lazy" src="${E(urlC[p.path].u)}" alt="${E(p.cap)}">`:""}<span>${E(p.cap||fdate(p.date))}</span></button>`).join(""):`<p class="empty">Nessuna foto condivisa, per ora.</p>`;
+ const pgH=PH.length?PH.map((p,i)=>`<button class="ph" data-i="${i}">${urlC[p.path]?`<img loading="lazy" decoding="async" src="${E(urlC[p.path].u)}" alt="${E(p.cap)}">`:""}<span>${E(p.cap||fdate(p.date))}</span></button>`).join(""):`<p class="empty">Nessuna foto condivisa, per ora.</p>`;
+ if($("#pg").__h!==pgH){$("#pg").__h=pgH;$("#pg").innerHTML=pgH}
  if(!$("#vw").hidden)showV(Math.min(vi,PH.length-1));
 }
 $("#pg").onclick=e=>{const b=e.target.closest(".ph");if(b)openV(+b.dataset.i)};
 function openV(i){$("#vw").hidden=false;document.body.style.overflow="hidden";showV(i)}
 function showV(i){if(!PH.length)return closeV();vi=(i+PH.length)%PH.length;const p=PH[vi],u=urlC[p.path];
- $("#vi").innerHTML=u?`<img src="${E(u.u)}" alt="${E(p.cap)}">`:"";
+ $("#vi").innerHTML=u?`<img decoding="async" src="${E(u.u)}" alt="${E(p.cap)}">`:"";
  $("#vc").innerHTML=`${p.cap?E(p.cap):""}<small>${fdate(p.date)} · ${vi+1}/${PH.length}</small>`}
 function closeV(){$("#vw").hidden=true;document.body.style.overflow=""}
 $("#vx").onclick=closeV;$("#vp").onclick=()=>showV(vi-1);$("#vn").onclick=()=>showV(vi+1);
@@ -296,12 +353,13 @@ $("#vx").onclick=closeV;$("#vp").onclick=()=>showV(vi-1);$("#vn").onclick=()=>sh
 addEventListener("keydown",e=>{if($("#vw").hidden)return;if(e.key==="Escape")closeV();if(e.key==="ArrowLeft")showV(vi-1);if(e.key==="ArrowRight")showV(vi+1)});
 
 /* ---------- lettere ---------- */
+const authN=a=>a==="viewer"?"Gabriele":"Maria Francesca";
 async function loadLetters(){
- const{data,error}=await sb.from("letters").select("id,title,body,date").order("date",{ascending:true}).order("local_id",{ascending:true});
+ const{data,error}=await sb.from("letters").select("id,title,body,date,author").order("date",{ascending:true}).order("local_id",{ascending:true});
  if(error)return;LT=data||[];
- $("#lt").innerHTML=LT.length?LT.map((l,i)=>`<button class="card lc" data-i="${i}"><h3>${E(l.title||"Senza titolo")}</h3><small>${fdate(l.date)}</small><p>${E(l.body)}</p></button>`).join(""):`<p class="empty">Nessuna lettera condivisa, per ora.</p>`}
+ $("#lt").innerHTML=LT.length?LT.map((l,i)=>`<button class="card lc" data-i="${i}"><h3>${E(l.title||"Senza titolo")}</h3><small>${fdate(l.date)}<span class="by">${authN(l.author)}</span></small><p>${E(l.body)}</p></button>`).join(""):`<p class="empty">Nessuna lettera condivisa, per ora.</p>`}
 $("#lt").onclick=e=>{const b=e.target.closest(".lc");if(!b)return;const l=LT[+b.dataset.i];
- sheet(E(l.title||"Senza titolo"),`<small class="note">${fdate(l.date)}</small><div class="txt">${E(l.body)}</div>`,`<button class="btn" onclick="editLt('${l.id}')">Modifica</button><button class="btn ghost" onclick="closeS()">Chiudi</button>`)};
+ sheet(E(l.title||"Senza titolo"),`<small class="note dl">${fdate(l.date)}<span class="by">${authN(l.author)}</span></small><div class="txt">${E(l.body)}</div>`,`<button class="btn" onclick="editLt('${l.id}')">Modifica</button><button class="btn ghost" onclick="closeS()">Chiudi</button>`)};
 
 /* ---------- aiuto ---------- */
 async function loadEvents(){
@@ -324,8 +382,14 @@ function subscribe(){if(chan)return;let t=0;const again=f=>()=>{clearTimeout(t);
   .subscribe()}
 
 /* ---------- sheet, impostazioni, abbinamento, notifiche ---------- */
-function sheet(t,b,f){$("#sh").innerHTML=`<div class="sh-h"><h3>${t}</h3></div><div class="sh-b">${b}</div><div class="sh-f">${f}</div>`;$("#ov").hidden=false}
-function closeS(){$("#ov").hidden=true;$("#sh").innerHTML=""}
+function sheet(t,b,f){document.querySelectorAll(".mf-gone").forEach(e=>e.remove());$("#sh").innerHTML=`<div class="sh-h"><h3>${t}</h3></div><div class="sh-b">${b}</div><div class="sh-f">${f}</div>`;$("#ov").hidden=false}
+function mfBye(){const o=$("#ov");if(o.hidden||!$("#sh").firstChild||!o.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const g=o.cloneNode(true),y=($("#sh .sh-b")||{}).scrollTop||0;g.classList.add("mf-gone");g.setAttribute("aria-hidden","true");g.inert=true;
+ g.querySelectorAll('input[type="file"]').forEach(e=>e.remove());
+ [g,...g.querySelectorAll("*")].forEach(e=>["id","onclick","onchange","data-del"].forEach(a=>e.removeAttribute(a)));
+ o.after(g);const b=g.querySelector(".sh-b");if(b)b.scrollTop=y;const end=()=>g.remove(),opt={duration:260,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"};
+ g.animate([{opacity:1},{opacity:0}],opt).onfinish=end;g.firstElementChild.animate([{transform:"none"},{transform:"translateY(70%)"}],opt);setTimeout(end,400)}
+function closeS(){try{mfBye()}catch(e){}$("#ov").hidden=true;$("#sh").innerHTML=""}
 $("#ov").onclick=e=>{if(e.target===$("#ov"))closeS()};
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
