@@ -297,6 +297,56 @@ body.calm #wb{animation-timing-function:ease}
 :root[data-theme="dark"] :is(.hx,#mfx i,.hearts,.glow,#n3 i,#why:not(.pop) span){text-shadow:0 0 2px rgba(255,255,255,.85),0 0 9px rgba(255,255,255,.4)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .note{text-shadow:0 0 3px rgba(255,255,255,.4)}}
 :root[data-theme="dark"] .note{text-shadow:0 0 3px rgba(255,255,255,.4)}
+
+/* ==== rifinitura grafica condivisa (identica nelle due app) ==== */
+:root{--e:cubic-bezier(.2,.8,.2,1);--e-in:cubic-bezier(.4,0,1,1);--t1:180ms;--t2:260ms;--t3:350ms;--sk:rgba(74,31,44,.07);--sh-s:0 1px 2px var(--sk),0 8px 20px -14px var(--ac)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sk:rgba(0,0,0,.34)}}
+:root[data-theme="dark"]{--sk:rgba(0,0,0,.34)}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{text-wrap:balance}
+h2{letter-spacing:-.012em;line-height:1.1}
+.sub{font-size:16px;line-height:1.55;text-wrap:pretty}
+.ico{box-shadow:var(--sh-s)}
+.btn,.rb{letter-spacing:.01em}
+.btn:not(.alt):not(.ghost):not(.del){box-shadow:0 10px 22px -14px var(--ac)}
+.card{box-shadow:var(--sh-s)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.empty{margin:16px 0;border:1px dashed var(--line);border-radius:22px;line-height:1.55;text-wrap:pretty}
+nav{background:var(--card);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 -10px 28px -22px var(--ac)}
+nav button{letter-spacing:.015em}
+.sheet{box-shadow:0 -18px 48px -26px rgba(40,10,20,.5)}
+.sheet::before{content:"";flex:none;width:40px;height:4px;border-radius:4px;background:var(--line);background:color-mix(in srgb,var(--mut) 40%,transparent);margin:9px auto -8px}
+/* lettere: data e autore */
+.lc h3{line-height:1.18;letter-spacing:-.005em}
+.lc small{display:block;margin-top:3px;font-size:13.5px;letter-spacing:.02em}
+.lc p{line-height:1.55;margin-top:8px}
+.by{font:italic 600 1.12em "Cormorant Garamond",Georgia,serif;color:var(--ac);letter-spacing:.01em}
+.by::before{content:"·";font-style:normal;color:var(--mut);margin:0 .5em}
+.dl{display:block;color:var(--mut);font-size:14px;letter-spacing:.02em;margin:0 0 2px;min-height:0;text-align:left}
+.txt{line-height:1.75;text-wrap:pretty}
+/* foto: spazio riservato, segnaposto morbido, dissolvenza a immagine pronta */
+.ph{box-shadow:var(--sh-s);background:var(--soft)}
+.ph::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(105deg,transparent 30%,color-mix(in srgb,var(--card) 60%,transparent) 50%,transparent 70%);transform:translateX(-100%)}
+.ph::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);pointer-events:none}
+.ph:has(img.rdy)::before{animation:none;opacity:0}
+.ph:has(img.bad)::before{animation:none;opacity:0}
+.ph:not(:has(img))::before{animation:none;opacity:0}
+.ph img{position:relative;z-index:1;opacity:0;transform:scale(1.015);transition:opacity var(--t3) var(--e),transform var(--t3) var(--e);animation:mfSafe 1ms linear 6s forwards}
+.ph img.rdy{opacity:1;transform:none}
+.ph span{z-index:2;font-weight:600;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+@keyframes mfSafe{to{opacity:1;transform:none}}
+@keyframes mfShim{to{transform:translateX(100%)}}
+@keyframes mfBreath{50%{transform:scale(1.5);opacity:.25}}
+@media(prefers-reduced-motion:no-preference){.ph::before{animation:mfShim 1.7s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none;transform:none}}
+
+#toast{border-radius:999px;padding:11px 20px;font-weight:600;letter-spacing:.01em;box-shadow:0 14px 30px -14px rgba(40,10,20,.55)}
+#vsl{position:relative}
+#vsl::before{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle,var(--soft),transparent 70%);opacity:.55}
+#vi{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){#vsl::before{animation:mfBreath 1.6s ease-in-out infinite}}
+#vtx{font-size:17px;line-height:1.55}
+#vd{letter-spacing:.03em}
 </style>
 </head>
 <body>
@@ -323,7 +373,7 @@ body.calm #wb{animation-timing-function:ease}
 <div id="toast"></div><div id="wb" hidden onclick="this.hidden=true"></div>
 <div id="mfx" aria-hidden="true"></div>
 <div id="tl" class="tn"></div><div id="td" class="tn"></div>
-<div id="vw" hidden><div id="vst"><div id="vsl"><img id="vi" alt="" draggable="false"></div></div><div id="vt"><button class="vx" onclick="vClose()" aria-label="Chiudi">✕</button><span id="vc"></span><button class="ve" onclick="vEdit()">Modifica</button></div><div id="vpn"><small id="vd"></small><div id="vtx"></div></div></div>
+<div id="vw" hidden><div id="vst"><div id="vsl"><img id="vi" alt="" draggable="false" decoding="async"></div></div><div id="vt"><button class="vx" onclick="vClose()" aria-label="Chiudi">✕</button><span id="vc"></span><button class="ve" onclick="vEdit()">Modifica</button></div><div id="vpn"><small id="vd"></small><div id="vtx"></div></div></div>
 <script>
 const $=s=>document.querySelector(s);
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -355,7 +405,7 @@ const shrink=async f=>{let s,u,k,d;try{s=await createImageBitmap(f,{imageOrienta
 async function loadP(){try{P=await all("photos")}catch(e){P=[];if(db)toast("Non riesco a leggere le foto.")}
 P.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
 $("#pg").style.display=P.length?"grid":"block";
-$("#pg").innerHTML=P.length?P.map(p=>`<button class="ph" onclick="openV(${p.id})"><img src="${p.img}" alt="${E(p.cap)}"><span>${E(p.cap||fd(p.date))}</span></button>`).join(""):`<p class="empty">Aggiungi la nostra prima foto 📷<br>Ogni ricordo merita il suo posto.</p>`}
+$("#pg").innerHTML=P.length?P.map(p=>`<button class="ph" onclick="openV(${p.id})"><img src="${p.img}" alt="${E(p.cap)}" loading="lazy" decoding="async"><span>${E(p.cap||fd(p.date))}</span></button>`).join(""):`<p class="empty">Aggiungi la nostra prima foto 📷<br>Ogni ricordo merita il suo posto.</p>`}
 function addP(){tmp=null;sheet("Nuova foto",`<label class="btn alt">Scegli una foto<input type="file" accept="image/*" hidden onchange="pick(this)"></label><img id="pp" class="pv" hidden alt=""><textarea id="pc" placeholder="Scrivi un commento…"></textarea><label class="lb">Data<input id="pd" type="date" value="${iso()}"></label>`,`<button class="btn main" onclick="saveP()">Salva</button><button class="btn ghost main" onclick="closeS()">Annulla</button>`)}
 async function pick(i){const f=i.files[0];if(!f)return;const p=$("#pp"),o=$("#ppn");if(o)o.remove();try{tmp=await shrink(f);p.onload=()=>{p.hidden=false};p.onerror=()=>{p.hidden=true;p.insertAdjacentHTML("afterend",'<p id="ppn" style="text-align:center;margin:8px 0">Anteprima non disponibile, la foto verrà salvata comunque.</p>')};p.hidden=true;p.src=tmp}catch(e){tmp=null;toast("Non riesco a leggere questa foto, provane un'altra.")}}
 async function saveP(){if(!tmp)return toast("Scegli prima una foto.");try{await put("photos",{img:tmp,cap:$("#pc").value.trim(),date:$("#pd").value||iso()});closeS();loadP()}catch(e){toast("Salvataggio non riuscito.")}}
@@ -392,12 +442,13 @@ if(vS===1){if(Math.abs(G.dx)>60){const n=vI+(G.dx<0?1:-1);if(n>=0&&n<P.length){v
 st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up)})();
 /* ---- Lettere ---- */
 let L=[];
+const authN=a=>a==="viewer"?"Gabriele":"Maria Francesca";
 async function loadL(){try{L=await all("letters")}catch(e){L=[];if(db)toast("Non riesco a leggere le lettere.")}
 L.sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
-$("#lg").innerHTML=L.length?L.map(l=>`<button class="card lc" onclick="readL(${l.id})"><h3>${E(l.title||"Senza titolo")}</h3><small>${fd(l.date)}</small><p>${E(l.text)}</p></button>`).join(""):`<p class="empty">Scrivi la nostra prima lettera 💌<br>Anche poche righe, dette col cuore.</p>`}
+$("#lg").innerHTML=L.length?L.map(l=>`<button class="card lc" onclick="readL(${l.id})"><h3>${E(l.title||"Senza titolo")}</h3><small>${fd(l.date)}<span class="by">${authN(l.author)}</span></small><p>${E(l.text)}</p></button>`).join(""):`<p class="empty">Scrivi la nostra prima lettera 💌<br>Anche poche righe, dette col cuore.</p>`}
 function editL(id){const l=L.find(x=>x.id===id)||{title:"",text:"",date:iso()};sheet(id?"Modifica lettera":"Nuova lettera",`<input id="lt" placeholder="Titolo" value="${E(l.title)}"><textarea id="lx" placeholder="Scrivi qui…">${E(l.text)}</textarea><label class="lb">Data<input id="ld" type="date" value="${E(l.date)}"></label>`,`<button class="btn main" onclick="saveL(${id||0})">Salva</button><button class="btn ghost main" onclick="closeS()">Annulla</button>`)}
-async function saveL(id){const v={title:$("#lt").value.trim(),text:$("#lx").value,date:$("#ld").value||iso()};if(!v.text.trim())return toast("Scrivi qualcosa prima di salvare.");if(id)v.id=id;try{await put("letters",v);closeS();loadL()}catch(e){toast("Salvataggio non riuscito.")}}
-function readL(id){const l=L.find(x=>x.id===id);if(!l)return;sheet(E(l.title||"Senza titolo"),`<small style="color:var(--mut)">${fd(l.date)}</small><div class="txt">${E(l.text)}</div>`,`<button class="btn main" onclick="editL(${id})">Modifica</button><button class="btn ghost" onclick="closeS()">Chiudi</button><button class="btn del" id="dl">Elimina</button>`);arm($("#dl"),()=>delL(id));mfReveal($("#sh .txt"))}
+async function saveL(id){const v={title:$("#lt").value.trim(),text:$("#lx").value,date:$("#ld").value||iso()};if(!v.text.trim())return toast("Scrivi qualcosa prima di salvare.");if(id){v.id=id;const o=L.find(x=>x.id===id);if(o&&o.author)v.author=o.author}try{await put("letters",v);closeS();loadL()}catch(e){toast("Salvataggio non riuscito.")}}
+function readL(id){const l=L.find(x=>x.id===id);if(!l)return;sheet(E(l.title||"Senza titolo"),`<small class="dl">${fd(l.date)}<span class="by">${authN(l.author)}</span></small><div class="txt">${E(l.text)}</div>`,`<button class="btn main" onclick="editL(${id})">Modifica</button><button class="btn ghost" onclick="closeS()">Chiudi</button><button class="btn del" id="dl">Elimina</button>`);arm($("#dl"),()=>delL(id));mfReveal($("#sh .txt"))}
 async function delL(id){try{await del("letters",id);closeS();loadL()}catch(e){toast("Eliminazione non riuscita.")}}
 /* ---- Countdown ---- */
 const START=new Date(2026,2,29),DAY=864e5;
@@ -490,7 +541,7 @@ if(force||sy.l[l.id]!==k){const w=await c.from("letters").upsert({pairing_id:pid
 for(const id of Object.keys(sy.l))if(!sl.has(id)){const d=await c.from("letters").delete().eq("pairing_id",pid).eq("local_id",+id);if(d.error)throw d.error;delete sy.l[id];await setMeta("sy",sy)}
 /* ---- PULL: eliminazioni e modifiche fatte da Gabriele su ciò che è già condiviso ---- */
 {const rp=await c.from("photos").select("local_id,cap,date").eq("pairing_id",pid);if(rp.error)throw rp.error;
-const rl=await c.from("letters").select("local_id,title,body,date").eq("pairing_id",pid);if(rl.error)throw rl.error;
+const rl=await c.from("letters").select("local_id,title,body,date,author").eq("pairing_id",pid);if(rl.error)throw rl.error;
 const rpm=new Map(rp.data.map(r=>[String(r.local_id),r])),rlm=new Map(rl.data.map(r=>[String(r.local_id),r]));
 const lp=await all("photos"),ll=await all("letters");
 const gP=lp.filter(p=>sy.p[p.id]!==undefined&&!rpm.has(String(p.id))),gL=ll.filter(l=>sy.l[l.id]!==undefined&&!rlm.has(String(l.id)));
@@ -502,6 +553,7 @@ if(!(nG>2&&nG*2>tot)){ /* salvaguardia: se sparisse troppo in un colpo, non canc
 for(const p of await all("photos")){const r=rpm.get(String(p.id));if(!r||sy.p[p.id]===undefined)continue;
  const kl=hs((p.cap||"")+"|"+p.date+"|"+(p.img||"").length),kr=hs((r.cap||"")+"|"+r.date+"|"+(p.img||"").length);
  if(kl===sy.p[p.id]&&kr!==kl){await put("photos",{...p,cap:r.cap||"",date:r.date});sy.p[p.id]=kr;chP=1}}
+for(const l of await all("letters")){const r=rlm.get(String(l.id));if(r&&r.author==="viewer"&&l.author!=="viewer"){await put("letters",{...l,author:"viewer"});chL=1}}
 for(const l of await all("letters")){const r=rlm.get(String(l.id));if(!r||sy.l[l.id]===undefined)continue;
  const kl=hs((l.title||"")+"|"+(l.text||"")+"|"+l.date),kr=hs((r.title||"")+"|"+(r.body||"")+"|"+r.date);
  if(kl===sy.l[l.id]&&kr!==kl){await put("letters",{...l,title:r.title||"",text:r.body||"",date:r.date});sy.l[l.id]=kr;chL=1}}
@@ -511,9 +563,9 @@ if(!np.error)for(const r of np.data){const id=Number(r.local_id);if(sy.p[id]!==u
 const sg=await c.storage.from("photos").createSignedUrl(r.path,300);if(sg.error)continue;
 const bl=await(await fetch(sg.data.signedUrl)).blob(),img=await new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=ko;f.readAsDataURL(bl)});
 await put("photos",{id,img,cap:r.cap||"",date:r.date});sy.p[id]=hs((r.cap||"")+"|"+r.date+"|"+img.length);chP=1;nw++}
-const nl=await c.from("letters").select("local_id,title,body,date").eq("pairing_id",pid).eq("author","viewer");
+const nl=await c.from("letters").select("local_id,title,body,date,author").eq("pairing_id",pid).eq("author","viewer");
 if(!nl.error)for(const r of nl.data){const id=Number(r.local_id);if(sy.l[id]!==undefined||ll.some(x=>x.id===id))continue;
-await put("letters",{id,title:r.title||"",text:r.body||"",date:r.date});sy.l[id]=hs((r.title||"")+"|"+(r.body||"")+"|"+r.date);chL=1;nw++}
+await put("letters",{id,title:r.title||"",text:r.body||"",date:r.date,author:"viewer"});sy.l[id]=hs((r.title||"")+"|"+(r.body||"")+"|"+r.date);chL=1;nw++}
 if(nw)toast("Gabriele ha aggiunto qualcosa 🖤")}
 await setMeta("sy",sy);
 if(chP)loadP();if(chL)loadL();
@@ -604,6 +656,9 @@ g.animate([{transform:"perspective(900px) rotateY(0deg)",opacity:1},{transform:"
 function mfLove(all){if(!mfOK()||!mfOn(3))return;if(all){mfClear();mfRain(3,MFMAX);$("#rn").animate([{opacity:0,transform:"scale(.7)"},{opacity:1,transform:"scale(1.08)",offset:.7},{opacity:1,transform:"scale(1)"}],{duration:500,easing:"ease-out"})}else{const r=$(".bigbtn").getBoundingClientRect();mfBurst(r.left+r.width/2,r.top+12,10,130)}}
 /* respira: sola dissolvenza lenta */
 function mfSoft(e){if(e.animate)e.animate([{opacity:.15},{opacity:1}],{duration:900,easing:"ease"})}
+/* immagini: segna come pronta (dissolvenza) o fallita (resta il segnaposto) */
+document.addEventListener("load",e=>{const i=e.target;if(i&&i.tagName==="IMG")i.classList.add("rdy")},true);
+document.addEventListener("error",e=>{const i=e.target;if(i&&i.tagName==="IMG")i.classList.add("bad")},true);
 // === REASONS START ===
 const REASONS=[
 {id:1,t:"Ti amo perché il tuo sorriso riesce a sistemarmi la giornata anche quando è partita storta."},
